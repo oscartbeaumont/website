@@ -334,7 +334,9 @@ const StarCount = (props: {
 			{(count) => (
 				<span
 					class={clsx(
-						"inline-flex shrink-0 items-center gap-1 font-medium text-gray-500 tabular-nums dark:text-gray-400",
+						// The gap is proportional to the label so the icon stays tight to
+						// the digits at every badge size, where a fixed gap reads loose.
+						"inline-flex shrink-0 items-center gap-[0.25em] font-medium text-gray-500 tabular-nums dark:text-gray-400",
 						props.class,
 					)}
 					title={`${count().toLocaleString("en-US")} stars on GitHub`}
@@ -347,8 +349,10 @@ const StarCount = (props: {
 						)}
 						aria-hidden="true"
 					/>
+					<span aria-hidden="true" class="leading-none">
+						{formatStars(count())}
+					</span>
 					<span class="sr-only">{count()} stars on GitHub</span>
-					<span aria-hidden="true">{formatStars(count())}</span>
 				</span>
 			)}
 		</Show>
