@@ -309,9 +309,6 @@ const projectLinkColorClass = (title: string) =>
 		title === "GitHub" && "hover:text-[#161614] dark:hover:text-white",
 	);
 
-/** Default threshold for a project badge; crates opt in to showing any count. */
-const STAR_THRESHOLD = 20;
-
 /** `1234` reads as `1.2k`, so the badge stays narrow on small screens. */
 function formatStars(stars: number) {
 	if (stars < 1000) return String(stars);
@@ -321,16 +318,15 @@ function formatStars(stars: number) {
 
 const StarCount = (props: {
 	repo?: string;
-	/** Defaults to the project threshold; crates pass `0` to show any count. */
-	threshold?: number;
 	class?: string;
 	iconClass?: string;
 }) => {
 	const counts = useContext(StarCountsContext);
+	// A repository without a count yet has no badge, so a cold cache and a
+	// zero-star repository both leave the row alone.
 	const stars = createMemo(() => {
 		const count = props.repo ? counts()[props.repo] : undefined;
-		const threshold = props.threshold ?? STAR_THRESHOLD;
-		return count !== undefined && count > threshold ? count : undefined;
+		return count !== undefined && count > 0 ? count : undefined;
 	});
 
 	return (
@@ -518,7 +514,6 @@ const SubsectionLink = (props: {
 		<span>{props.name}</span>
 		<StarCount
 			repo={props.repo}
-			threshold={0}
 			class={clsx("text-[10px]", props.deprecated && "opacity-50")}
 			iconClass="h-2.5 w-2.5"
 		/>

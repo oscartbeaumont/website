@@ -538,7 +538,7 @@ export type Project = {
 	logoClass?: string;
 	/** 1 = headline project, 2 = secondary project. */
 	tier?: 1 | 2;
-	/** GitHub repository (`owner/name`) whose stars are shown when above 20. */
+	/** GitHub repository (`owner/name`) whose stars are shown when it has any. */
 	repo?: string;
 	links?: { href: string; title: string; icon: Icon }[];
 	subsections?: ProjectSubsection[];
