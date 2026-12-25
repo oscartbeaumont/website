@@ -6,7 +6,7 @@ export type StarCounts = Record<string, number>;
 
 type CachedStars = { fetchedAt: number; counts: StarCounts };
 
-const KV_KEY = "github:stars:v1";
+const KV_KEY = "github:stars:v2";
 /** How long a cached answer is trusted before GitHub is asked again. */
 const FRESH_FOR = 6 * 60 * 60 * 1000;
 

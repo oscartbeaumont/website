@@ -34,6 +34,11 @@ const openSource = [
 		href: "https://github.com/specta-rs/tauri-plugin-midi",
 	},
 	{
+		name: "ruse",
+		description: "OpenAPI-first web framework for Rust built on Specta.",
+		href: "https://github.com/specta-rs/ruse",
+	},
+	{
 		name: "rspc",
 		description: "End-to-end typesafe APIs for Rust and TypeScript; archived.",
 		href: "https://github.com/specta-rs/rspc",

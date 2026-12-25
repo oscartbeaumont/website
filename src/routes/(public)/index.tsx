@@ -462,21 +462,9 @@ const FeaturedProject = (props: Project) => {
 				</div>
 			</div>
 			{props.subsections?.length ? (
-				<div class="mt-1.5 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:justify-start sm:pl-[52px]">
+				<div class="mt-2 grid grid-cols-[repeat(auto-fit,minmax(155px,1fr))] gap-x-3 gap-y-1 sm:pl-[48px]">
 					<For each={props.subsections}>
-						{(subsection, index) => (
-							<>
-								<Show when={index() > 0}>
-									<span
-										aria-hidden="true"
-										class="text-gray-300 dark:text-gray-600"
-									>
-										·
-									</span>
-								</Show>
-								<SubsectionLink {...subsection} />
-							</>
-						)}
+						{(subsection) => <SubsectionLink {...subsection} />}
 					</For>
 				</div>
 			) : null}
@@ -497,25 +485,30 @@ const SubsectionLink = (props: {
 		rel="noopener"
 		title={props.deprecated ? `${props.name} (deprecated)` : undefined}
 		class={clsx(
-			"group -mx-1 -my-0.5 inline-flex items-center gap-1 rounded px-1 py-0.5 font-mono text-[11px] transition-colors duration-200",
+			"group flex min-w-0 items-center gap-1.5 rounded px-1 py-0.5 font-mono text-[11px] transition-colors duration-200",
 			props.deprecated
 				? "text-gray-300 line-through decoration-dotted hover:bg-gray-100 dark:text-gray-600 dark:hover:bg-gray-800"
 				: "text-gray-400 hover:bg-gray-100 hover:text-gray-600 dark:text-gray-500 dark:hover:bg-gray-800 dark:hover:text-gray-300",
 		)}
 	>
-		<Show when={props.logo}>
-			{(logo) => (
-				<span
-					class={clsx(
-						"h-3 w-3 shrink-0 [&>svg]:h-3 [&>svg]:w-3",
-						props.deprecated && "opacity-50",
-					)}
-				>
-					{logo()({ class: "h-3 w-3" })}
-				</span>
-			)}
-		</Show>
-		<span>{props.name}</span>
+		<span class="flex min-w-0 items-center gap-1.5">
+			<Show
+				when={props.logo}
+				fallback={<span class="h-3 w-3 shrink-0" aria-hidden="true" />}
+			>
+				{(logo) => (
+					<span
+						class={clsx(
+							"h-3 w-3 shrink-0 [&>svg]:h-3 [&>svg]:w-3",
+							props.deprecated && "opacity-50",
+						)}
+					>
+						{logo()({ class: "h-3 w-3" })}
+					</span>
+				)}
+			</Show>
+			<span class="truncate">{props.name}</span>
+		</span>
 		<StarCount
 			repo={props.repo}
 			class={clsx("text-[10px]", props.deprecated && "opacity-50")}

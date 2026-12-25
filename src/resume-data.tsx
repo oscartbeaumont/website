@@ -601,6 +601,11 @@ export const projects: Project[] = [
 				repo: "specta-rs/besu",
 			},
 			{
+				name: "ruse",
+				href: "https://github.com/specta-rs/ruse",
+				repo: "specta-rs/ruse",
+			},
+			{
 				name: "rspc",
 				href: "https://github.com/specta-rs/rspc",
 				logo: RspcLogo,
