@@ -462,7 +462,7 @@ const FeaturedProject = (props: Project) => {
 				</div>
 			</div>
 			{props.subsections?.length ? (
-				<div class="mt-2 grid grid-cols-[repeat(auto-fit,minmax(155px,1fr))] gap-x-3 gap-y-1 sm:pl-[48px]">
+				<div class="mt-2 grid grid-cols-[repeat(auto-fit,minmax(140px,1fr))] gap-x-2 gap-y-1 sm:grid-cols-[repeat(auto-fit,minmax(164px,1fr))] sm:gap-x-3 sm:pl-[48px]">
 					<For each={props.subsections}>
 						{(subsection) => <SubsectionLink {...subsection} />}
 					</For>
@@ -485,13 +485,13 @@ const SubsectionLink = (props: {
 		rel="noopener"
 		title={props.deprecated ? `${props.name} (deprecated)` : undefined}
 		class={clsx(
-			"group flex min-w-0 items-center gap-1.5 rounded px-1 py-0.5 font-mono text-[11px] transition-colors duration-200",
+			"group flex min-w-0 items-center gap-1 rounded px-0.5 py-0.5 font-mono text-[10px] transition-colors duration-200 sm:text-[11px]",
 			props.deprecated
 				? "text-gray-300 line-through decoration-dotted hover:bg-gray-100 dark:text-gray-600 dark:hover:bg-gray-800"
 				: "text-gray-400 hover:bg-gray-100 hover:text-gray-600 dark:text-gray-500 dark:hover:bg-gray-800 dark:hover:text-gray-300",
 		)}
 	>
-		<span class="flex min-w-0 items-center gap-1.5">
+		<span class="flex min-w-0 items-center gap-1">
 			<Show
 				when={props.logo}
 				fallback={<span class="h-3 w-3 shrink-0" aria-hidden="true" />}
