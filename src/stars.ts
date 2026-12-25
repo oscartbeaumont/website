@@ -6,9 +6,13 @@ export type StarCounts = Record<string, number>;
 
 type CachedStars = { fetchedAt: number; counts: StarCounts };
 
-const KV_KEY = "github:stars:v2";
-/** How long a cached answer is trusted before GitHub is asked again. */
+const KV_KEY = "github:stars:v1";
+/** How long a complete cached answer is trusted before GitHub is asked again. */
 const FRESH_FOR = 6 * 60 * 60 * 1000;
+/** How long a partial answer waits before retrying the repositories it lacks. */
+const PARTIAL_FRESH_FOR = 5 * 60 * 1000;
+/** Stay under Cloudflare's simultaneous outgoing connection limit. */
+const FETCH_CONCURRENCY = 4;
 
 /** One refresh at a time per isolate, so a burst of requests is one lookup. */
 let inFlight: Promise<StarCounts> | undefined;
@@ -27,12 +31,20 @@ export function getStarCounts(): Promise<StarCounts> {
 
 async function readOrRefresh(): Promise<StarCounts> {
 	const cached = await readCache();
-	if (cached && Date.now() - cached.fetchedAt < FRESH_FOR) return cached.counts;
+	const complete = cached ? hasAllStarCounts(cached.counts) : false;
+	if (cached) {
+		const freshFor = complete ? FRESH_FOR : PARTIAL_FRESH_FOR;
+		if (Date.now() - cached.fetchedAt < freshFor) return cached.counts;
+	}
 
 	// A partial failure keeps the previous value for the repositories that did
-	// not answer, so one flaky request does not wipe the page.
-	const counts = await fetchStarCounts(cached?.counts ?? {});
-	if (!counts) return cached?.counts ?? {};
+	// not answer, so one flaky request does not wipe the page. Missing
+	// repositories are retried without refetching the ones already cached.
+	const repos =
+		cached && !complete
+			? starRepos.filter((repo) => cached.counts[repo] === undefined)
+			: starRepos;
+	const counts = await fetchStarCounts(cached?.counts ?? {}, repos);
 
 	try {
 		await env.KV.put(
@@ -68,21 +80,27 @@ async function readCache(): Promise<CachedStars | null> {
 	}
 }
 
+function hasAllStarCounts(counts: StarCounts) {
+	return starRepos.every((repo) => counts[repo] !== undefined);
+}
+
 /**
- * Returns the merged counts only when at least one repository answered. A repo
- * that has been removed from the project list is dropped rather than kept
- * around forever.
+ * Refreshes the requested repositories, keeping previous counts for any that
+ * did not answer. A repository that has been removed from the project list is
+ * dropped rather than kept around forever.
  */
 async function fetchStarCounts(
 	previous: StarCounts,
-): Promise<StarCounts | undefined> {
+	repos: readonly string[],
+): Promise<StarCounts> {
 	const counts: StarCounts = {};
 	for (const repo of starRepos)
 		if (previous[repo] !== undefined) counts[repo] = previous[repo];
 
-	let answered = 0;
-	await Promise.all(
-		starRepos.map(async (repo) => {
+	let next = 0;
+	const worker = async () => {
+		while (next < repos.length) {
+			const repo = repos[next++];
 			try {
 				const response = await fetch(`https://api.github.com/repos/${repo}`, {
 					headers: {
@@ -94,20 +112,23 @@ async function fetchStarCounts(
 					// hold the page open.
 					signal: AbortSignal.timeout(5000),
 				});
-				if (!response.ok) return;
+				if (!response.ok) continue;
 
 				const body = (await response.json()) as {
 					stargazers_count?: unknown;
 				};
-				if (typeof body.stargazers_count !== "number") return;
+				if (typeof body.stargazers_count !== "number") continue;
 
 				counts[repo] = body.stargazers_count;
-				answered++;
 			} catch {
 				// Keep the previous value for this repository.
 			}
-		}),
+		}
+	};
+
+	await Promise.all(
+		Array.from({ length: Math.min(FETCH_CONCURRENCY, repos.length) }, worker),
 	);
 
-	return answered > 0 ? counts : undefined;
+	return counts;
 }
