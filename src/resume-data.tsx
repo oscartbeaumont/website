@@ -1,10 +1,10 @@
 import type { JSX } from "@solidjs/web";
 
 import erynLogoUrl from "./assets/eryn-logo.png";
+import everyplayLogoUrl from "./assets/everyplay-logo.svg";
 import imageUrl from "./assets/logo.jpeg";
 import mattraxLogoUrl from "./assets/matrax-logo.png";
 import spectaLogoUrl from "./assets/specta-logo.png";
-import spotistatsLogoUrl from "./assets/spotistats-logo.png";
 import {
 	BesuLogo,
 	FskLogo,
@@ -653,15 +653,15 @@ export const projects: Project[] = [
 		],
 	},
 	{
-		name: "Spotistats",
-		description: "Analyse and backup your music on Spotify",
-		href: "https://spotistats.otbeaumont.me",
-		logo: spotistatsLogoUrl,
+		name: "Everyplay",
+		description: "Music listening stats, history and backup",
+		href: "https://everyplay.otbeaumont.me",
+		logo: everyplayLogoUrl,
 		tier: 2,
-		repo: "oscartbeaumont/spotistats",
+		repo: "oscartbeaumont/everyplay",
 		links: [
 			{
-				href: "https://github.com/oscartbeaumont/spotistats",
+				href: "https://github.com/oscartbeaumont/everyplay",
 				title: "GitHub",
 				icon: IconLogosGithubIcon,
 			},

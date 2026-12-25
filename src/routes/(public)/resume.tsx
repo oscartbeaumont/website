@@ -52,7 +52,7 @@ export default function Resume() {
 		year: "numeric",
 	});
 	const selectedProjects = projects.filter((project) =>
-		["Specta", "Spotistats"].includes(project.name),
+		["Specta", "Everyplay"].includes(project.name),
 	);
 
 	return (
