@@ -60,7 +60,7 @@ const middleware: StartMiddleware = async (event, next) => {
 		return Response.json(counts, {
 			headers: {
 				"Cache-Control": "public, max-age=300",
-				"Cloudflare-CDN-Cache-Control": "public, max-age=3600",
+				"Cloudflare-CDN-Cache-Control": "public, max-age=300",
 				"X-Robots-Tag": NO_INDEX,
 			},
 		});
