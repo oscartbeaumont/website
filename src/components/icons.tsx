@@ -173,6 +173,51 @@ export function FskLogo() {
 		</svg>
 	);
 }
+export function RuseLogo(props: { class?: string }) {
+	return (
+		<svg
+			class={props.class}
+			viewBox="0 0 128 128"
+			fill="none"
+			xmlns="http://www.w3.org/2000/svg"
+		>
+			<title>ruse</title>
+			<mask id="ruse-logo-cutout">
+				<rect width="128" height="128" fill="#fff" />
+				<g transform="translate(64 64) scale(0.74) translate(-64 -64)">
+					<circle cx="36" cy="52" r="7" fill="#000" />
+					<circle cx="36" cy="78" r="7" fill="#000" />
+					<path
+						d="M54 94l18-60"
+						stroke="#000"
+						stroke-width="12"
+						stroke-linecap="round"
+					/>
+					<path
+						d="M78 94l18-60"
+						stroke="#000"
+						stroke-width="12"
+						stroke-linecap="round"
+					/>
+				</g>
+			</mask>
+			<polygon
+				points="64,18 103.84,41 103.84,87 64,110 24.16,87 24.16,41"
+				stroke-width="14"
+				stroke-linejoin="round"
+				mask="url(#ruse-logo-cutout)"
+				class="fill-[#111111] stroke-[#111111] dark:fill-[#F2F2F2] dark:stroke-[#F2F2F2]"
+			/>
+			<path
+				transform="translate(64 64) scale(0.74) translate(-64 -64)"
+				d="M78 94l18-60"
+				stroke="#FF5A1F"
+				stroke-width="12"
+				stroke-linecap="round"
+			/>
+		</svg>
+	);
+}
 export function SpectaLogo() {
 	return (
 		<svg

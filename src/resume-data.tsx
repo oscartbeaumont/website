@@ -11,6 +11,7 @@ import {
 	GurafiLogo,
 	KobalteLogo,
 	RspcLogo,
+	RuseLogo,
 	SpectaLogo,
 	TracingLogo,
 	UiSdkLogo,
@@ -603,6 +604,7 @@ export const projects: Project[] = [
 			{
 				name: "ruse",
 				href: "https://github.com/specta-rs/ruse",
+				logo: RuseLogo,
 				repo: "specta-rs/ruse",
 			},
 			{
