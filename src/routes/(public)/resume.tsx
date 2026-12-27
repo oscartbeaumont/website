@@ -15,9 +15,9 @@ import {
 
 // Written out in full rather than linked, so nothing is lost on paper.
 const contacts = [
-	{ label: profile.email },
-	{ label: profile.phone },
-	{ label: profile.website },
+	{ label: profile.email, icon: IconHeroiconsEnvelope },
+	{ label: profile.phone, icon: IconHeroiconsPhone },
+	{ label: profile.website, icon: IconHeroiconsGlobeAlt },
 	{ label: profile.github.label, icon: IconLogosGithubIcon },
 	{ label: profile.linkedin.label, icon: IconLogosLinkedinIcon },
 ];
@@ -53,7 +53,7 @@ export default function Resume() {
 
 			<main
 				id="resume"
-				class="mx-auto w-full max-w-[794px] bg-white px-5 py-8 text-sm leading-normal wrap-break-word shadow-sm sm:min-h-[1123px] sm:px-12 sm:py-8 sm:text-[0.78125rem] sm:leading-[1.4] print:min-h-0 print:shadow-none"
+				class="mx-auto w-full max-w-[794px] bg-white px-5 py-8 text-sm leading-normal wrap-break-word shadow-sm sm:min-h-[1123px] sm:px-10 sm:py-8 sm:text-[0.78125rem] sm:leading-[1.4] print:min-h-0 print:shadow-none"
 			>
 				<header>
 					<h1 class="text-3xl leading-tight font-bold sm:text-4xl">
@@ -62,12 +62,12 @@ export default function Resume() {
 					<p class="mt-0.5 text-base font-medium text-sky-800">
 						{profile.role} · {profile.location}
 					</p>
-					<ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-slate-600 sm:text-[0.6875rem] min-[840px]:flex-nowrap min-[840px]:justify-between min-[840px]:gap-x-2 print:flex-nowrap print:justify-between print:gap-x-2">
+					<ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-slate-600 sm:text-[0.65625rem] min-[840px]:flex-nowrap min-[840px]:justify-between min-[840px]:gap-x-2 print:flex-nowrap print:justify-between print:gap-x-2">
 						<For each={contacts}>
 							{(contact) => (
-								<li class="inline-flex shrink-0 items-center gap-1.5">
-									{contact.icon?.({
-										class: "size-3.5 shrink-0",
+								<li class="inline-flex shrink-0 items-center gap-1.5 sm:gap-1">
+									{contact.icon({
+										class: "size-3.5 shrink-0 sm:size-3",
 										"aria-hidden": "true",
 									})}
 									{contact.label}
