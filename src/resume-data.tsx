@@ -44,7 +44,7 @@ export const profile = {
 	/** Month the professional work history starts, as `YYYY-MM`. */
 	careerStart: "2020-08",
 	summary:
-		"I'm a software engineer working mostly in Rust, TypeScript and Tauri. I've been writing software professionally since 2020, including desktop and web apps, GPU rendering and peer-to-peer networking. I also maintain Specta, an open-source Rust library with over 10 million downloads.",
+		"I'm a software engineer working mostly in Rust, TypeScript and Tauri. I've worked professionally since 2020 on desktop and web apps, GPU rendering and peer-to-peer networking. I also maintain Specta, an open-source Rust library with over 10 million downloads.",
 } as const;
 
 export function yearsOfExperience(now = new Date()) {
@@ -366,7 +366,7 @@ export const experience: Experience[] = [
 			</>
 		),
 		highlights: [
-			"Built features for and maintained The AI Platform, an app where teams and AI agents can communicate.",
+			"Built and maintained features for The AI Platform, a communication app for teams and AI agents.",
 			"Used Module Federation to support miniapps inside the app.",
 		],
 		resumeTech: [
@@ -389,8 +389,8 @@ export const experience: Experience[] = [
 			"Cap is an open source screen recording and sharing tool. I worked on the desktop application and web backend including working with GPU shaders to render higher quality cursors, building a tracking system for the progress of uploading files, overhauling the recording flow GUI, and moving the camera preview to native GPU rendering.",
 		highlights: [
 			"Worked on the desktop app and web backend of an open-source screen recorder with 27k+ GitHub stars.",
-			"Used GPU shaders to render higher quality cursors and moved the camera preview to native GPU rendering.",
-			"Built progress tracking for uploads, and worked on tracking and improving upload reliability.",
+			"Used shaders to render higher-quality cursors and moved the camera preview to native GPU rendering.",
+			"Built progress tracking for uploads and worked on measuring and improving their reliability.",
 			"Worked on a new full-screen recording overlay that lets users select a window directly on screen.",
 		],
 		resumeTech: [
@@ -457,7 +457,7 @@ export const experience: Experience[] = [
 			"I worked with multiple clients to bring their vision to life. I built multiple Windows Device Management servers, a car dash camera manager application in Electron and worked on a modern web interface for managing a telephony system.",
 		highlights: [
 			"Built several Windows device management (MDM) servers and an Electron app for managing dashcams.",
-			"Worked on Windows MDM microservices that integrate with existing Apple device management solutions.",
+			"Worked on Windows MDM microservices that integrate with existing Apple MDM software.",
 			"Worked on a web interface for managing a telephony system.",
 		],
 		resumeTech: [
@@ -682,7 +682,7 @@ export type OpenSourceProject = {
 export const openSource: OpenSourceProject[] = [
 	{
 		name: "specta",
-		description: "Export Rust types to TypeScript and other languages.",
+		description: "Exports Rust types to TypeScript and other languages.",
 		detail: "10M+ downloads, 660+ GitHub stars",
 	},
 	{
