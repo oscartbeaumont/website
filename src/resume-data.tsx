@@ -384,7 +384,7 @@ export const experience: Experience[] = [
 		start: "2025-07",
 		end: "2025-11",
 		description: () =>
-			"Cap is an open source screen recording and sharing tool. I worked on the desktop application and web backend including working with GPU shaders to render higher quality cursors, building a tracking system for the progress of uploading files, overhauling the recording flow GUI, and moving the camera preview to native GPU rendering.",
+			"Cap is an open-source screen recorder. I worked on the desktop app and web backend. I used shaders to render higher-quality cursors, moved the camera preview to native GPU rendering, built progress tracking for uploads and worked on measuring and improving their reliability. I also worked on a new full-screen recording overlay that lets users select a window directly on screen.",
 		highlights: [
 			"Worked on the desktop app and web backend of an open-source screen recorder with 27k+ GitHub stars.",
 			"Used shaders to render higher-quality cursors and moved the camera preview to native GPU rendering.",
@@ -416,7 +416,7 @@ export const experience: Experience[] = [
 		start: "2025-04",
 		end: "2025-06",
 		description: () =>
-			"I worked on client projects, conducted Rust training sessions and contributed to open-source. I contributed to an AI chat-based computer automation application built in Tauri and also conducted training sessions for a 8-15 person development team on using Tauri and Rust effectively.",
+			"I worked on open source and client projects, including a Tauri app that automates computer tasks through AI chat. I also ran Rust and Tauri training for a development team of 8 to 15 people.",
 		highlights: [
 			"Worked on open source and client projects, including a Tauri app that automates computer tasks through AI chat.",
 			"Ran Rust and Tauri training for a development team of 8 to 15 people.",
@@ -431,7 +431,7 @@ export const experience: Experience[] = [
 		start: "2022-05",
 		end: "2024-05",
 		description: () =>
-			"Building the file manager for the future. I worked on building the desktop application, Rust core for filesystem operations and peer to peer networking system. I also developed the system for us to ship our Rust core inside a React Native app.",
+			"Spacedrive is an open-source file manager. I helped build the desktop app, Rust core and peer-to-peer networking, and built the system for running the Rust core inside the React Native app, including the FFI layer.",
 		highlights: [
 			"Helped build the desktop app, Rust core and peer-to-peer networking for a file manager with 39k+ GitHub stars.",
 			"Built the system for running the Rust core inside the React Native app, including the FFI layer.",
@@ -452,7 +452,7 @@ export const experience: Experience[] = [
 		start: "2020-08",
 		end: "2022-05",
 		description: () =>
-			"I worked with multiple clients to bring their vision to life. I built multiple Windows Device Management servers, a car dash camera manager application in Electron and worked on a modern web interface for managing a telephony system.",
+			"I built several Windows device management (MDM) servers, an Electron app for managing dashcams and a web interface for managing a telephony system. I also worked on Windows MDM microservices that integrate with existing Apple MDM software.",
 		highlights: [
 			"Built several Windows device management (MDM) servers and an Electron app for managing dashcams.",
 			"Worked on Windows MDM microservices that integrate with existing Apple MDM software.",

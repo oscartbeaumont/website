@@ -189,10 +189,7 @@ function About() {
 		<section class="pb-8">
 			<div class="prose prose-gray max-w-none text-gray-700 dark:text-gray-300 leading-relaxed text-lg">
 				<p>
-					I'm a self-taught software engineer who is passionate about building
-					tools that empower people. With {years()} years of professional
-					experience working on everything from webapps to desktop apps and
-					building with many languages including{" "}
+					I'm a self-taught software engineer working mostly in{" "}
 					<a
 						class="font-semibold hover:text-[#B7410E]"
 						href="https://www.rust-lang.org"
@@ -210,7 +207,9 @@ function About() {
 					>
 						TypeScript
 					</a>
-					.
+					. I've spent {years()} years building desktop and web apps, and I also
+					maintain Specta, an open-source Rust library with over 10 million
+					downloads.
 				</p>
 			</div>
 		</section>
@@ -222,7 +221,7 @@ const tierTwoProjects = projects.filter((project) => project.tier !== 1);
 
 const WorkingOn = () => (
 	<section class="pb-6">
-		<SectionTitle compact>What i'm working on?</SectionTitle>
+		<SectionTitle compact>What I'm working on</SectionTitle>
 
 		<div class="mt-3 sm:ml-6">
 			<For each={tierOneProjects}>
@@ -594,7 +593,7 @@ const Skills = () => {
 
 	return (
 		<section class="pb-8">
-			<SectionTitle compact>What I use?</SectionTitle>
+			<SectionTitle compact>What I use</SectionTitle>
 
 			<div class="relative overflow-hidden mask-[linear-gradient(to_right,transparent,black_20%,black_80%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_20%,black_80%,transparent)]">
 				<div
@@ -853,7 +852,7 @@ const Contact = () => (
 	<section class="pb-8 mt-4">
 		<div class="prose prose-gray max-w-none text-gray-600 dark:text-gray-400 leading-relaxed text-md">
 			<p>
-				If you'd like to collaborate or chat, feel free to email me at{" "}
+				If you'd like to work together or chat, email me at{" "}
 				<button
 					type="button"
 					class="cursor-pointer hover:underline"
