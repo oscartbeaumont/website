@@ -53,7 +53,7 @@ export default function Resume() {
 
 			<main
 				id="resume"
-				class="mx-auto w-full max-w-[794px] bg-white px-5 py-8 text-sm leading-normal wrap-break-word shadow-sm sm:min-h-[1123px] sm:px-10 sm:py-8 sm:text-[0.78125rem] sm:leading-[1.4] print:min-h-0 print:shadow-none"
+				class="mx-auto w-full max-w-[794px] bg-white px-5 py-8 text-sm leading-normal wrap-break-word shadow-sm sm:min-h-[1123px] sm:px-10 sm:py-6 sm:text-[0.78125rem] sm:leading-[1.4] print:min-h-0 print:shadow-none"
 			>
 				<header>
 					<h1 class="text-3xl leading-tight font-bold sm:text-4xl">
@@ -167,6 +167,10 @@ export default function Resume() {
 						</For>
 					</ul>
 				</Section>
+
+				<p class="mt-5 text-slate-600 sm:mt-3">
+					Referees available on request.
+				</p>
 			</main>
 		</div>
 	);
@@ -174,8 +178,8 @@ export default function Resume() {
 
 function Section(props: ParentProps<{ title: string }>) {
 	return (
-		<section class="mt-5 sm:mt-4">
-			<h2 class="mb-2 break-after-avoid border-b border-slate-200 pb-1 text-base font-semibold text-sky-800 sm:text-sm">
+		<section class="mt-5 sm:mt-3.5">
+			<h2 class="mb-2 break-after-avoid sm:mb-1.5 border-b border-slate-200 pb-1 text-base font-semibold text-sky-800 sm:text-sm">
 				{props.title}
 			</h2>
 			{props.children}
