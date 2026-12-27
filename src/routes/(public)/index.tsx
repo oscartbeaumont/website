@@ -903,7 +903,7 @@ function OpenSource(props: { stats: Accessor<OpenSourceStats> }) {
 		<Show when={stats().crates || stats().npm || stats().github}>
 			<section class="pb-8">
 				<div class="mb-4 flex items-baseline justify-between gap-4">
-					<SectionTitle inline>Open source</SectionTitle>
+					<SectionTitle inline>By the numbers</SectionTitle>
 					<Show when={stats().updatedAt}>
 						{(updatedAt) => (
 							<span
@@ -969,12 +969,16 @@ function OpenSource(props: { stats: Accessor<OpenSourceStats> }) {
 }
 
 const COUNT_UP_DURATION = 1100;
+/** How far down the window a stat can end and still count as already seen. */
+const IN_PLAIN_VIEW = 0.85;
 
 /**
  * Counts up from zero the first time the element scrolls into view. The
  * server renders the real number, so crawlers, readers without JavaScript and
- * anyone who prefers reduced motion only ever see that. A stat already on
- * screen when the page hydrates is left alone, since zeroing it would flash.
+ * anyone who prefers reduced motion only ever see that. A stat already in
+ * plain view when the page hydrates is left alone, since zeroing it would
+ * flash. One only peeking over the fold still counts up: on a desktop window
+ * the section's top edge often starts just inside it.
  */
 function createCountUp(
 	target: Accessor<number>,
@@ -988,13 +992,15 @@ function createCountUp(
 		if (isServer || !node) return;
 		if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 		const rect = node.getBoundingClientRect();
-		if (rect.top < innerHeight && rect.bottom > 0) return;
+		if (rect.bottom > 0 && rect.bottom <= innerHeight * IN_PLAIN_VIEW) return;
 
 		setShown(0);
 		let frame: number | undefined;
 		const observer = new IntersectionObserver(
 			(entries) => {
-				if (!entries.some((entry) => entry.isIntersecting)) return;
+				// `isIntersecting` is true for any sliver, so a stat peeking over
+				// the fold would count up before anyone scrolled to it.
+				if (!entries.some((entry) => entry.intersectionRatio >= 0.5)) return;
 				observer.disconnect();
 				const start = performance.now() + delay;
 				const step = (time: number) => {
@@ -1011,7 +1017,10 @@ function createCountUp(
 				};
 				frame = requestAnimationFrame(step);
 			},
-			{ threshold: 0.5 },
+			{
+				threshold: 0.5,
+				rootMargin: `0px 0px -${(1 - IN_PLAIN_VIEW) * 100}% 0px`,
+			},
 		);
 		observer.observe(node);
 
