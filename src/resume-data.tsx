@@ -366,7 +366,6 @@ export const experience: Experience[] = [
 		),
 		highlights: [
 			"Built and maintained features for The AI Platform, a communication app for teams and AI agents.",
-			"Used Module Federation to support miniapps inside the app.",
 		],
 		resumeTech: [
 			"TypeScript",
