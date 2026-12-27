@@ -803,7 +803,7 @@ const WorkExperienceItem = (props: { job: ExperienceItem }) => (
 					{formatExperiencePeriod(props.job)}
 				</span>
 			</div>
-			<Show when={props.job.company !== "Freelancer"}>
+			<Show when={props.job.company !== "Freelance"}>
 				<div class="text-md font-medium text-neutral-700 dark:text-neutral-300 mb-3">
 					{props.job.position}
 				</div>

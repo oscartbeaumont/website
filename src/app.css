@@ -5,6 +5,14 @@
 	margin: 0;
 }
 
+/* The document follows the visitor's theme, but the resume is always light. */
+@media print {
+	html:has(#resume) {
+		background: white;
+		color-scheme: light;
+	}
+}
+
 @custom-variant dark (
 	&:where([data-kb-theme="dark"], [data-kb-theme="dark"] *)
 );

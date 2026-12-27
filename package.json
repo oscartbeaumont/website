@@ -11,6 +11,7 @@
 		"deploy": "cf deploy",
 		"types": "cf workers types",
 		"typecheck": "cf workers types && node node_modules/typescript/bin/tsc -b",
+		"resume:pdf": "tsx src/generate-resume-pdf.ts",
 		"format": "biome check --write"
 	},
 	"dependencies": {
