@@ -14,11 +14,33 @@ import {
 } from "../../resume-data";
 
 const contacts = [
-	{ label: profile.email, href: `mailto:${profile.email}` },
-	{ label: profile.phone, href: `tel:${profile.phoneHref}` },
-	{ label: profile.website, href: profile.websiteHref },
-	{ label: profile.github.label, href: profile.github.href },
-	{ label: profile.linkedin.label, href: profile.linkedin.href },
+	{
+		label: profile.email,
+		href: `mailto:${profile.email}`,
+		icon: IconHeroiconsEnvelope,
+	},
+	{
+		label: profile.phone,
+		href: `tel:${profile.phoneHref}`,
+		icon: IconHeroiconsPhone,
+	},
+	{
+		label: profile.website,
+		href: profile.websiteHref,
+		icon: IconHeroiconsGlobeAlt,
+	},
+	{
+		label: "oscartbeaumont",
+		title: "GitHub: oscartbeaumont",
+		href: profile.github.href,
+		icon: IconLogosGithubIcon,
+	},
+	{
+		label: "oscartbeaumont",
+		title: "LinkedIn: oscartbeaumont",
+		href: profile.linkedin.href,
+		icon: IconLogosLinkedinIcon,
+	},
 ];
 
 const linkClass =
@@ -61,7 +83,16 @@ export default function Resume() {
 						<For each={contacts}>
 							{(contact) => (
 								<li>
-									<a class={linkClass} href={contact.href}>
+									<a
+										class={`inline-flex items-center gap-1.5 ${linkClass}`}
+										href={contact.href}
+										title={contact.title}
+										aria-label={contact.title}
+									>
+										{contact.icon({
+											class: "size-3.5 shrink-0",
+											"aria-hidden": "true",
+										})}
 										{contact.label}
 									</a>
 								</li>
