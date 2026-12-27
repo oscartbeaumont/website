@@ -468,10 +468,10 @@ export const experience: Experience[] = [
 		start: "2020-08",
 		end: "2022-05",
 		description: () =>
-			"I built several Windows device management (MDM) servers, an Electron app for managing dashcams and a web interface for managing a telephony system. I also worked on Windows MDM microservices that integrate with existing Apple MDM software.",
+			"I built several Windows device management (MDM) servers, including integrations with existing Apple MDM software. I also built an Electron app for managing dashcams and a web interface for managing a telephony system.",
 		highlights: [
-			"Built several Windows device management (MDM) servers and an Electron app for managing dashcams.",
-			"Worked on Windows MDM microservices that integrate with existing Apple MDM software.",
+			"Built several Windows device management (MDM) servers, including integrations with existing Apple MDM software.",
+			"Built an Electron app for managing dashcams.",
 			"Built a web interface for managing a telephony system.",
 		],
 		resumeTech: [
