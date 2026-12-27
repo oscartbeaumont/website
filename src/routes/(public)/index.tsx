@@ -12,14 +12,11 @@ import {
 	Show,
 	useContext,
 } from "solid-js";
-import IconArrowTrendingUp from "~icons/heroicons/arrow-trending-up-20-solid.jsx";
 import IconArrowUpRight from "~icons/heroicons/arrow-up-right20-solid.jsx";
-import IconCube from "~icons/heroicons/cube-20-solid.jsx";
-import IconStack from "~icons/heroicons/square-3-stack-3d-20-solid.jsx";
-import IconSquares from "~icons/heroicons/squares-2x2-20-solid.jsx";
 import IconStar from "~icons/heroicons/star-20-solid.jsx";
 import IconNpm from "~icons/simple-icons/npm.jsx";
 
+import cratesIoLogoUrl from "../../assets/crates-io-logo.png";
 import erynLogoUrl from "../../assets/eryn-logo.png";
 import { createDateNow } from "../../date";
 import type { OpenSourceStats } from "../../open-source";
@@ -903,11 +900,7 @@ function OpenSource(props: { stats: Accessor<OpenSourceStats> }) {
 	const [now] = createDateNow(60_000);
 
 	return (
-		<Show
-			when={
-				stats().crates || stats().dependents || stats().npm || stats().github
-			}
-		>
+		<Show when={stats().crates || stats().npm || stats().github}>
 			<section class="pb-8">
 				<div class="mb-4 flex items-baseline justify-between gap-4">
 					<SectionTitle inline>Open source</SectionTitle>
@@ -923,57 +916,19 @@ function OpenSource(props: { stats: Accessor<OpenSourceStats> }) {
 					</Show>
 				</div>
 
-				<div class="grid grid-cols-2 gap-x-6 gap-y-7 sm:ml-6 sm:grid-cols-3">
-					<Show when={stats().crates}>
-						{(crates) => (
-							<>
-								<OpenSourceStat
-									href="https://crates.io/users/oscartbeaumont"
-									icon={IconCube}
-									accent="crates"
-									label="Downloads"
-									count={crates().total}
-									detail="all time on crates.io"
-									title={`${crates().total.toLocaleString("en-US")} downloads on crates.io`}
-									index={0}
-								/>
-								<OpenSourceStat
-									href="https://crates.io/users/oscartbeaumont"
-									icon={IconArrowTrendingUp}
-									accent="crates"
-									label="Last 90 days"
-									count={crates().recent}
-									detail="crates.io downloads"
-									title={`${crates().recent.toLocaleString("en-US")} downloads in the last 90 days`}
-									index={1}
-								/>
-							</>
-						)}
-					</Show>
-					<Show when={stats().dependents}>
-						{(dependents) => (
-							<OpenSourceStat
-								href="https://crates.io/crates/specta/reverse_dependencies"
-								icon={IconStack}
-								accent="crates"
-								label="Dependents"
-								count={dependents().dependents}
-								detail="other crates use them"
-								title={`${dependents().dependents.toLocaleString("en-US")} crates by other people depend on one of mine`}
-								index={2}
-							/>
-						)}
-					</Show>
+				<div class="grid grid-cols-3 gap-x-3 sm:ml-6 sm:gap-x-6">
 					<Show when={stats().crates}>
 						{(crates) => (
 							<OpenSourceStat
 								href="https://crates.io/users/oscartbeaumont"
-								icon={IconSquares}
+								icon={CratesIoLogo}
 								accent="crates"
-								label="Crates"
-								count={crates().crates}
-								detail="published to crates.io"
-								index={3}
+								label="crates.io"
+								count={crates().total}
+								detail="downloads"
+								context={`${crates().crates} crates`}
+								title={`${crates().total.toLocaleString("en-US")} downloads across ${crates().crates} crates on crates.io`}
+								index={0}
 							/>
 						)}
 					</Show>
@@ -985,9 +940,10 @@ function OpenSource(props: { stats: Accessor<OpenSourceStats> }) {
 								accent="npm"
 								label="npm"
 								count={npm().downloads}
-								detail="downloads in the last year"
+								detail="downloads/yr"
+								context={`${npm().packages} packages`}
 								title={`${npm().downloads.toLocaleString("en-US")} downloads across ${npm().packages} npm packages in the last year`}
-								index={4}
+								index={1}
 							/>
 						)}
 					</Show>
@@ -997,11 +953,12 @@ function OpenSource(props: { stats: Accessor<OpenSourceStats> }) {
 								href="https://github.com/oscartbeaumont?tab=repositories&sort=stargazers"
 								icon={IconStar}
 								accent="stars"
-								label="GitHub stars"
+								label="GitHub"
 								count={github().stars}
-								detail={`across ${github().repos} repositories`}
-								title={`${github().stars.toLocaleString("en-US")} stars across oscartbeaumont, specta-rs and mattrax`}
-								index={5}
+								detail="stars"
+								context={`${github().repos} repos`}
+								title={`${github().stars.toLocaleString("en-US")} stars across ${github().repos} repositories from oscartbeaumont, specta-rs and mattrax`}
+								index={2}
 							/>
 						)}
 					</Show>
@@ -1070,6 +1027,23 @@ function createCountUp(
 	};
 }
 
+/**
+ * crates.io's Cargo pallet only exists as a full-colour raster, so it is
+ * greyed out like the other stat icons and shows its colour on hover, the way
+ * the logos under "What I use" do.
+ */
+const CratesIoLogo = (props: { class?: string }) => (
+	<img
+		src={cratesIoLogoUrl}
+		alt=""
+		class={clsx(
+			props.class,
+			// A touch larger than the glyph icons, whose artwork fills their box.
+			"h-3.5! w-3.5! object-contain grayscale transition-[filter] duration-200 group-hover:grayscale-0",
+		)}
+	/>
+);
+
 const statAccentClass = {
 	crates: "group-hover:text-[#F74C00]",
 	npm: "group-hover:text-[#CB3837]",
@@ -1083,6 +1057,8 @@ const OpenSourceStat = (props: {
 	label: string;
 	count: number;
 	detail: string;
+	/** Trailing detail that only fits beside `detail` on wider screens. */
+	context?: string;
 	title?: string;
 	index: number;
 }) => {
@@ -1100,7 +1076,7 @@ const OpenSourceStat = (props: {
 			target="_blank"
 			rel="noopener"
 			title={props.title}
-			class="group flex min-w-0 flex-col border-l border-gray-200 pl-4 transition-colors duration-300 hover:border-gray-400 motion-safe:animate-[riseIn_0.5s_ease-out_backwards] dark:border-gray-800 dark:hover:border-gray-600"
+			class="group flex min-w-0 flex-col border-l border-gray-200 pl-3 transition-colors sm:pl-4 duration-300 hover:border-gray-400 motion-safe:animate-[riseIn_0.5s_ease-out_backwards] dark:border-gray-800 dark:hover:border-gray-600"
 			style={{ "animation-delay": `${props.index * 70}ms` }}
 		>
 			<span class="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] whitespace-nowrap text-gray-400 uppercase dark:text-gray-500">
@@ -1113,15 +1089,23 @@ const OpenSourceStat = (props: {
 				})}
 				{props.label}
 			</span>
-			<span class="mt-2 flex items-center gap-1 text-3xl leading-none font-semibold tracking-tight text-gray-900 tabular-nums dark:text-gray-100">
+			<span class="mt-2 flex items-center gap-1 text-2xl leading-none font-semibold tracking-tight text-gray-900 tabular-nums sm:text-3xl dark:text-gray-100">
 				{formatCount(shown())}
 				<IconArrowUpRight
-					class="h-4 w-4 shrink-0 self-start text-gray-400 opacity-0 transition-opacity duration-200 group-hover:opacity-100 dark:text-gray-500"
+					class="hidden h-4 w-4 shrink-0 self-start text-gray-400 opacity-0 transition-opacity duration-200 group-hover:opacity-100 sm:block dark:text-gray-500"
 					aria-hidden="true"
 				/>
 			</span>
-			<span class="mt-1.5 truncate text-[12.5px] text-gray-500 dark:text-gray-400">
+			<span class="mt-1.5 text-[11.5px] leading-snug text-gray-500 sm:text-[12.5px] dark:text-gray-400">
 				{props.detail}
+				<Show when={props.context}>
+					{(context) => (
+						<span class="hidden text-gray-400 sm:inline dark:text-gray-500">
+							{" "}
+							· {context()}
+						</span>
+					)}
+				</Show>
 			</span>
 		</a>
 	);

@@ -4,7 +4,6 @@ import type { OpenSourceStats } from "./open-source";
 
 const emptyOpenSource: OpenSourceStats = {
 	crates: null,
-	dependents: null,
 	npm: null,
 	github: null,
 	updatedAt: null,
@@ -59,7 +58,6 @@ export function createOpenSourceStats(): {
 				if (cancelled || !next || typeof next !== "object") return;
 				setStats((previous) => ({
 					crates: next.crates ?? previous.crates,
-					dependents: next.dependents ?? previous.dependents,
 					npm: next.npm ?? previous.npm,
 					github: next.github ?? previous.github,
 					updatedAt: next.updatedAt ?? previous.updatedAt,

@@ -8,8 +8,7 @@ export type CrateDownloads = {
 	crates: number;
 };
 
-/** One owned crate, as the dependents count needs it. */
-export type OwnedCrate = { name: string; downloads: number };
+type OwnedCrate = { name: string; downloads: number; recent: number };
 
 /** crates.io user id for `oscartbeaumont`. */
 const USER_ID = 16796;
@@ -36,10 +35,8 @@ export function getCrateDownloads(): Promise<Cached<CrateDownloads> | null> {
  * Every crate `oscartbeaumont` owns, most downloaded first, or `null` if
  * crates.io did not answer in full: a partial list would undercount.
  */
-export async function listOwnedCrates(): Promise<
-	(OwnedCrate & { recent: number })[] | null
-> {
-	const crates: (OwnedCrate & { recent: number })[] = [];
+async function listOwnedCrates(): Promise<OwnedCrate[] | null> {
+	const crates: OwnedCrate[] = [];
 
 	for (let page = 1; page <= 20; page++) {
 		const response = await fetch(

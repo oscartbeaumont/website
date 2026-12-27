@@ -1,4 +1,4 @@
-import { env, waitUntil } from "cloudflare:workers";
+import { env } from "cloudflare:workers";
 
 /** A value and when it was fetched, in epoch milliseconds. */
 export type Cached<T> = { value: T; fetchedAt: number };
@@ -12,10 +12,6 @@ const inFlight = new Map<string, Promise<Cached<unknown> | null>>();
 /**
  * Reads `key` from KV, refreshing it once it is older than `freshFor`. A
  * refresh that returns `null` keeps the previous value.
- *
- * With `background`, a stale or missing value is returned straight away and
- * the refresh finishes after the response, for sources too slow or too
- * rate-limited to wait on during a page render.
  */
 export async function cachedInKv<T>(
 	key: string,
@@ -23,7 +19,6 @@ export async function cachedInKv<T>(
 		freshFor: number;
 		refresh: () => Promise<T | null>;
 		isValid: (value: unknown) => value is T;
-		background?: boolean;
 	},
 ): Promise<Cached<T> | null> {
 	const cached = await read(key, options.isValid);
@@ -37,10 +32,6 @@ export async function cachedInKv<T>(
 		inFlight.set(key, refreshing);
 	}
 
-	if (options.background) {
-		waitUntil(refreshing);
-		return cached;
-	}
 	return refreshing;
 }
 
