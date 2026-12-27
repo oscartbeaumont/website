@@ -366,10 +366,17 @@ export const experience: Experience[] = [
 			</>
 		),
 		highlights: [
-			"Worked with Module Federation on a platform for deploying micro frontends.",
 			"Worked across platform and product on The AI Platform, a superapp for multi-agent, multi-human communication.",
+			"Worked with Module Federation to support miniapps within the platform.",
 		],
-		resumeTech: ["TypeScript", "Module Federation", "Micro frontends"],
+		resumeTech: [
+			"TypeScript",
+			"React",
+			"Tauri",
+			"Specta",
+			"Module Federation",
+			"Micro frontends",
+		],
 		companyClass: "group-hover:text-[#7C3AED]",
 	},
 	{
