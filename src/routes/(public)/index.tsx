@@ -15,8 +15,10 @@ import {
 import IconArrowTrendingUp from "~icons/heroicons/arrow-trending-up-20-solid.jsx";
 import IconArrowUpRight from "~icons/heroicons/arrow-up-right20-solid.jsx";
 import IconCube from "~icons/heroicons/cube-20-solid.jsx";
+import IconStack from "~icons/heroicons/square-3-stack-3d-20-solid.jsx";
 import IconSquares from "~icons/heroicons/squares-2x2-20-solid.jsx";
 import IconStar from "~icons/heroicons/star-20-solid.jsx";
+import IconNpm from "~icons/simple-icons/npm.jsx";
 
 import erynLogoUrl from "../../assets/eryn-logo.png";
 import { createDateNow } from "../../date";
@@ -886,15 +888,42 @@ function formatCount(count: number) {
 	return String(count);
 }
 
+/** `5400000` reads as `1h ago`, or `just now` under a minute. */
+function formatAgo(milliseconds: number) {
+	const minutes = Math.floor(milliseconds / 60_000);
+	if (minutes < 1) return "just now";
+	if (minutes < 60) return `${minutes}m ago`;
+	const hours = Math.floor(minutes / 60);
+	if (hours < 24) return `${hours}h ago`;
+	return `${Math.floor(hours / 24)}d ago`;
+}
+
 function OpenSource(props: { stats: Accessor<OpenSourceStats> }) {
 	const stats = props.stats;
+	const [now] = createDateNow(60_000);
 
 	return (
-		<Show when={stats().crates || stats().github}>
+		<Show
+			when={
+				stats().crates || stats().dependents || stats().npm || stats().github
+			}
+		>
 			<section class="pb-8">
-				<SectionTitle compact>Open source</SectionTitle>
+				<div class="mb-4 flex items-baseline justify-between gap-4">
+					<SectionTitle inline>Open source</SectionTitle>
+					<Show when={stats().updatedAt}>
+						{(updatedAt) => (
+							<span
+								class="font-mono text-[10px] tracking-[0.12em] text-gray-400 uppercase dark:text-gray-500"
+								title="Refreshed from crates.io, npm and GitHub"
+							>
+								Updated {formatAgo(Math.max(0, now().getTime() - updatedAt()))}
+							</span>
+						)}
+					</Show>
+				</div>
 
-				<div class="grid grid-cols-2 gap-x-6 gap-y-6 sm:ml-6 sm:grid-cols-4">
+				<div class="grid grid-cols-2 gap-x-6 gap-y-7 sm:ml-6 sm:grid-cols-3">
 					<Show when={stats().crates}>
 						{(crates) => (
 							<>
@@ -903,7 +932,7 @@ function OpenSource(props: { stats: Accessor<OpenSourceStats> }) {
 									icon={IconCube}
 									accent="crates"
 									label="Downloads"
-									value={formatCount(crates().total)}
+									count={crates().total}
 									detail="all time on crates.io"
 									title={`${crates().total.toLocaleString("en-US")} downloads on crates.io`}
 									index={0}
@@ -913,21 +942,53 @@ function OpenSource(props: { stats: Accessor<OpenSourceStats> }) {
 									icon={IconArrowTrendingUp}
 									accent="crates"
 									label="Last 90 days"
-									value={formatCount(crates().recent)}
-									detail="recent downloads"
+									count={crates().recent}
+									detail="crates.io downloads"
 									title={`${crates().recent.toLocaleString("en-US")} downloads in the last 90 days`}
 									index={1}
 								/>
-								<OpenSourceStat
-									href="https://crates.io/users/oscartbeaumont"
-									icon={IconSquares}
-									accent="crates"
-									label="Crates"
-									value={String(crates().crates)}
-									detail="published to crates.io"
-									index={2}
-								/>
 							</>
+						)}
+					</Show>
+					<Show when={stats().dependents}>
+						{(dependents) => (
+							<OpenSourceStat
+								href="https://crates.io/crates/specta/reverse_dependencies"
+								icon={IconStack}
+								accent="crates"
+								label="Dependents"
+								count={dependents().dependents}
+								detail="other crates use them"
+								title={`${dependents().dependents.toLocaleString("en-US")} crates by other people depend on one of mine`}
+								index={2}
+							/>
+						)}
+					</Show>
+					<Show when={stats().crates}>
+						{(crates) => (
+							<OpenSourceStat
+								href="https://crates.io/users/oscartbeaumont"
+								icon={IconSquares}
+								accent="crates"
+								label="Crates"
+								count={crates().crates}
+								detail="published to crates.io"
+								index={3}
+							/>
+						)}
+					</Show>
+					<Show when={stats().npm}>
+						{(npm) => (
+							<OpenSourceStat
+								href="https://www.npmjs.com/~oscartbeaumont"
+								icon={IconNpm}
+								accent="npm"
+								label="npm"
+								count={npm().downloads}
+								detail="downloads in the last year"
+								title={`${npm().downloads.toLocaleString("en-US")} downloads across ${npm().packages} npm packages in the last year`}
+								index={4}
+							/>
 						)}
 					</Show>
 					<Show when={stats().github}>
@@ -937,10 +998,10 @@ function OpenSource(props: { stats: Accessor<OpenSourceStats> }) {
 								icon={IconStar}
 								accent="stars"
 								label="GitHub stars"
-								value={formatCount(github().stars)}
+								count={github().stars}
 								detail={`across ${github().repos} repositories`}
 								title={`${github().stars.toLocaleString("en-US")} stars across oscartbeaumont, specta-rs and mattrax`}
-								index={3}
+								index={5}
 							/>
 						)}
 					</Show>
@@ -950,48 +1011,121 @@ function OpenSource(props: { stats: Accessor<OpenSourceStats> }) {
 	);
 }
 
+const COUNT_UP_DURATION = 1100;
+
+/**
+ * Counts up from zero the first time the element scrolls into view. The
+ * server renders the real number, so crawlers, readers without JavaScript and
+ * anyone who prefers reduced motion only ever see that. A stat already on
+ * screen when the page hydrates is left alone, since zeroing it would flash.
+ */
+function createCountUp(
+	target: Accessor<number>,
+	element: () => HTMLElement | undefined,
+	delay: number,
+) {
+	const [shown, setShown] = createSignal<number | null>(null);
+
+	onSettled(() => {
+		const node = element();
+		if (isServer || !node) return;
+		if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+		const rect = node.getBoundingClientRect();
+		if (rect.top < innerHeight && rect.bottom > 0) return;
+
+		setShown(0);
+		let frame: number | undefined;
+		const observer = new IntersectionObserver(
+			(entries) => {
+				if (!entries.some((entry) => entry.isIntersecting)) return;
+				observer.disconnect();
+				const start = performance.now() + delay;
+				const step = (time: number) => {
+					const progress = Math.min(
+						1,
+						Math.max(0, time - start) / COUNT_UP_DURATION,
+					);
+					if (progress >= 1) {
+						setShown(null);
+						return;
+					}
+					setShown(target() * (1 - (1 - progress) ** 3));
+					frame = requestAnimationFrame(step);
+				};
+				frame = requestAnimationFrame(step);
+			},
+			{ threshold: 0.5 },
+		);
+		observer.observe(node);
+
+		return () => {
+			observer.disconnect();
+			if (frame !== undefined) cancelAnimationFrame(frame);
+		};
+	});
+
+	return () => {
+		const value = shown();
+		return value === null ? target() : Math.round(value);
+	};
+}
+
+const statAccentClass = {
+	crates: "group-hover:text-[#F74C00]",
+	npm: "group-hover:text-[#CB3837]",
+	stars: "group-hover:text-amber-500 dark:group-hover:text-amber-400",
+} as const;
+
 const OpenSourceStat = (props: {
 	href: string;
 	icon: (props: { class?: string; "aria-hidden"?: "true" }) => JSX.Element;
-	accent: "crates" | "stars";
+	accent: keyof typeof statAccentClass;
 	label: string;
-	value: string;
+	count: number;
 	detail: string;
 	title?: string;
 	index: number;
-}) => (
-	<a
-		href={props.href}
-		target="_blank"
-		rel="noopener"
-		title={props.title}
-		class="group flex min-w-0 flex-col border-l border-gray-200 pl-4 transition-colors duration-300 hover:border-gray-400 motion-safe:animate-[riseIn_0.5s_ease-out_backwards] dark:border-gray-800 dark:hover:border-gray-600"
-		style={{ "animation-delay": `${props.index * 70}ms` }}
-	>
-		<span class="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] whitespace-nowrap text-gray-400 uppercase dark:text-gray-500">
-			{props.icon({
-				class: clsx(
-					"h-3 w-3 shrink-0 transition-colors duration-200",
-					props.accent === "crates"
-						? "group-hover:text-[#F74C00]"
-						: "group-hover:text-amber-500 dark:group-hover:text-amber-400",
-				),
-				"aria-hidden": "true",
-			})}
-			{props.label}
-		</span>
-		<span class="mt-2 flex items-center gap-1 text-3xl leading-none font-semibold tracking-tight text-gray-900 tabular-nums dark:text-gray-100">
-			{props.value}
-			<IconArrowUpRight
-				class="h-4 w-4 shrink-0 self-start text-gray-400 opacity-0 transition-opacity duration-200 group-hover:opacity-100 dark:text-gray-500"
-				aria-hidden="true"
-			/>
-		</span>
-		<span class="mt-1.5 truncate text-[12.5px] text-gray-500 dark:text-gray-400">
-			{props.detail}
-		</span>
-	</a>
-);
+}) => {
+	let ref: HTMLAnchorElement | undefined;
+	const shown = createCountUp(
+		() => props.count,
+		() => ref,
+		props.index * 70,
+	);
+
+	return (
+		<a
+			ref={ref}
+			href={props.href}
+			target="_blank"
+			rel="noopener"
+			title={props.title}
+			class="group flex min-w-0 flex-col border-l border-gray-200 pl-4 transition-colors duration-300 hover:border-gray-400 motion-safe:animate-[riseIn_0.5s_ease-out_backwards] dark:border-gray-800 dark:hover:border-gray-600"
+			style={{ "animation-delay": `${props.index * 70}ms` }}
+		>
+			<span class="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] whitespace-nowrap text-gray-400 uppercase dark:text-gray-500">
+				{props.icon({
+					class: clsx(
+						"h-3 w-3 shrink-0 transition-colors duration-200",
+						statAccentClass[props.accent],
+					),
+					"aria-hidden": "true",
+				})}
+				{props.label}
+			</span>
+			<span class="mt-2 flex items-center gap-1 text-3xl leading-none font-semibold tracking-tight text-gray-900 tabular-nums dark:text-gray-100">
+				{formatCount(shown())}
+				<IconArrowUpRight
+					class="h-4 w-4 shrink-0 self-start text-gray-400 opacity-0 transition-opacity duration-200 group-hover:opacity-100 dark:text-gray-500"
+					aria-hidden="true"
+				/>
+			</span>
+			<span class="mt-1.5 truncate text-[12.5px] text-gray-500 dark:text-gray-400">
+				{props.detail}
+			</span>
+		</a>
+	);
+};
 
 function Footer() {
 	const [date] = createDateNow();

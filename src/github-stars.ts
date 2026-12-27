@@ -1,4 +1,4 @@
-import { env } from "cloudflare:workers";
+import { type Cached, cachedInKv, hasNumbers } from "./kv-cache";
 
 /** Stars summed across every public, non-fork repository of the owners below. */
 export type GitHubStarTotal = {
@@ -6,65 +6,22 @@ export type GitHubStarTotal = {
 	repos: number;
 };
 
-type CachedStarTotal = { fetchedAt: number; total: GitHubStarTotal };
-
 /** Accounts whose repositories count towards the total. */
 const OWNERS = ["oscartbeaumont", "specta-rs", "mattrax"] as const;
-const KV_KEY = "github:star-total:v1";
-/** How long a cached answer is trusted before GitHub is asked again. */
-const FRESH_FOR = 6 * 60 * 60 * 1000;
 const PER_PAGE = 100;
-
-/** One refresh at a time per isolate, so a burst of requests is one lookup. */
-let inFlight: Promise<GitHubStarTotal | null> | undefined;
 
 /**
  * A refresh costs one unauthenticated request per page of repositories (four
  * today), out of GitHub's 60 an hour per IP, and only happens when the shared
  * KV entry goes stale.
  */
-export function getGitHubStarTotal(): Promise<GitHubStarTotal | null> {
-	inFlight ??= readOrRefresh().finally(() => {
-		inFlight = undefined;
+export function getGitHubStarTotal(): Promise<Cached<GitHubStarTotal> | null> {
+	return cachedInKv("github:star-total:v2", {
+		freshFor: 6 * 60 * 60 * 1000,
+		isValid: (value): value is GitHubStarTotal =>
+			hasNumbers(value, "stars", "repos"),
+		refresh: fetchStarTotal,
 	});
-	return inFlight;
-}
-
-async function readOrRefresh(): Promise<GitHubStarTotal | null> {
-	const cached = await readCache();
-	if (cached && Date.now() - cached.fetchedAt < FRESH_FOR) return cached.total;
-
-	const total = await fetchStarTotal();
-	if (!total) return cached?.total ?? null;
-
-	try {
-		await env.KV.put(KV_KEY, JSON.stringify({ fetchedAt: Date.now(), total }), {
-			// Kept longer than it is fresh so a failed refresh can still fall back
-			// to the last good answer.
-			expirationTtl: 60 * 60 * 24 * 30,
-		});
-	} catch {
-		// KV is best-effort; a miss just means one more lookup next time.
-	}
-
-	return total;
-}
-
-async function readCache(): Promise<CachedStarTotal | null> {
-	try {
-		const raw = await env.KV.get(KV_KEY);
-		if (!raw) return null;
-		const parsed = JSON.parse(raw) as CachedStarTotal;
-		if (
-			typeof parsed?.fetchedAt !== "number" ||
-			typeof parsed?.total?.stars !== "number" ||
-			typeof parsed?.total?.repos !== "number"
-		)
-			return null;
-		return parsed;
-	} catch {
-		return null;
-	}
 }
 
 /**

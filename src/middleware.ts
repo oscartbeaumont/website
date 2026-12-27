@@ -8,7 +8,7 @@ import { manifestResponse } from "./addy/manifest";
 import { NO_INDEX } from "./addy/robots";
 import { listLegacyForApi } from "./addy/store";
 import { isAddySite } from "./host";
-import { getOpenSourceStats } from "./open-source";
+import { getOpenSourceStats, isComplete } from "./open-source";
 import { handlePostHog } from "./routes/ph_4DkU/[...rest]";
 import { getStarCounts } from "./stars";
 
@@ -71,9 +71,8 @@ const middleware: StartMiddleware = async (event, next) => {
 	// after hydration without waiting for the year-long HTML cache to expire.
 	if (request.method === "GET" && url.pathname === "/api/open-source") {
 		const stats = await getOpenSourceStats();
-		const complete = stats.crates !== null && stats.github !== null;
 		return Response.json(stats, {
-			headers: complete
+			headers: isComplete(stats)
 				? {
 						"Cache-Control": "public, max-age=300",
 						"Cloudflare-CDN-Cache-Control": "public, max-age=300",

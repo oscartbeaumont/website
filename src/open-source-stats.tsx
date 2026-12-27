@@ -2,7 +2,13 @@ import { getRequestEvent, isServer } from "@solidjs/web";
 import { type Accessor, createSignal, onSettled } from "solid-js";
 import type { OpenSourceStats } from "./open-source";
 
-const emptyOpenSource: OpenSourceStats = { crates: null, github: null };
+const emptyOpenSource: OpenSourceStats = {
+	crates: null,
+	dependents: null,
+	npm: null,
+	github: null,
+	updatedAt: null,
+};
 
 /** Values the server rendered, so hydration does not pop the numbers in. */
 function readOpenSourceStats(): OpenSourceStats {
@@ -15,7 +21,10 @@ function readOpenSourceStats(): OpenSourceStats {
 	const element = document.querySelector<HTMLElement>("[data-open-source]");
 	if (!element?.dataset.openSource) return emptyOpenSource;
 	try {
-		return JSON.parse(element.dataset.openSource) as OpenSourceStats;
+		return {
+			...emptyOpenSource,
+			...(JSON.parse(element.dataset.openSource) as Partial<OpenSourceStats>),
+		};
 	} catch {
 		return emptyOpenSource;
 	}
@@ -50,7 +59,10 @@ export function createOpenSourceStats(): {
 				if (cancelled || !next || typeof next !== "object") return;
 				setStats((previous) => ({
 					crates: next.crates ?? previous.crates,
+					dependents: next.dependents ?? previous.dependents,
+					npm: next.npm ?? previous.npm,
 					github: next.github ?? previous.github,
+					updatedAt: next.updatedAt ?? previous.updatedAt,
 				}));
 			} catch {
 				// Keep the server-rendered values.
