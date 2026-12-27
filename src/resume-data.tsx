@@ -376,6 +376,16 @@ export const experience: Experience[] = [
 			"Micro frontends",
 		],
 		companyClass: "group-hover:text-[#7C3AED]",
+		technologies: [
+			{ name: "TypeScript", logo: IconLogosTypescriptIcon },
+			{ name: "React", logo: IconLogosReact },
+			{ name: "Tauri", logo: IconLogosTauri },
+			{
+				name: "Specta",
+				logo: (props) => <img src={spectaLogoUrl} alt="" class={props.class} />,
+			},
+			{ name: "Module Federation", logo: IconHeroiconsPuzzlePiece },
+		],
 	},
 	{
 		company: "Cap.so",
