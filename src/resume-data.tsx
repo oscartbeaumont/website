@@ -3,6 +3,7 @@ import type { JSX } from "@solidjs/web";
 import everyplayLogoUrl from "./assets/everyplay-logo.svg";
 import imageUrl from "./assets/logo.jpeg";
 import mattraxLogoUrl from "./assets/matrax-logo.png";
+import moduleFederationLogoUrl from "./assets/module-federation-logo.svg";
 import spectaLogoUrl from "./assets/specta-logo.png";
 import {
 	BesuLogo,
@@ -384,7 +385,12 @@ export const experience: Experience[] = [
 				name: "Specta",
 				logo: (props) => <img src={spectaLogoUrl} alt="" class={props.class} />,
 			},
-			{ name: "Module Federation", logo: IconHeroiconsPuzzlePiece },
+			{
+				name: "Module Federation",
+				logo: (props) => (
+					<img src={moduleFederationLogoUrl} alt="" class={props.class} />
+				),
+			},
 		],
 	},
 	{
