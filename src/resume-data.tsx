@@ -420,7 +420,7 @@ export const experience: Experience[] = [
 		description: () =>
 			"I worked on client projects, conducted Rust training sessions and contributed to open-source. I contributed to an AI chat-based computer automation application built in Tauri and also conducted training sessions for a 8-15 person development team on using Tauri and Rust effectively.",
 		highlights: [
-			"Worked on client projects, open source and a Tauri app that automates computer tasks through AI chat.",
+			"Worked on open source and client projects, including a Tauri app that automates computer tasks through AI chat.",
 			"Ran Rust and Tauri training for a development team of 8 to 15 people.",
 		],
 		resumeTech: ["Rust", "Tauri", "TypeScript"],
@@ -458,7 +458,7 @@ export const experience: Experience[] = [
 		highlights: [
 			"Built several Windows device management (MDM) servers and an Electron app for managing dashcams.",
 			"Worked on Windows MDM microservices that integrate with existing Apple MDM software.",
-			"Worked on a web interface for managing a telephony system.",
+			"Built a web interface for managing a telephony system.",
 		],
 		resumeTech: [
 			"Go",
