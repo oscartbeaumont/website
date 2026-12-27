@@ -14,6 +14,7 @@ import {
 } from "solid-js";
 import IconArrowUpRight from "~icons/heroicons/arrow-up-right20-solid.jsx";
 
+import erynLogoUrl from "../../assets/eryn-logo.png";
 import { createDateNow } from "../../date";
 import {
 	type Experience as ExperienceItem,
@@ -260,7 +261,7 @@ const WorkingOn = () => (
 				<IconLogosTauri class="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity duration-200" />
 				<span>Tauri Working Group Member</span>
 			</a>
-			<div class="flex flex-wrap items-center justify-around gap-x-4 gap-y-2 sm:justify-start">
+			<div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:gap-x-2 md:gap-x-3">
 				<span class="text-xs font-semibold text-gray-300 dark:text-gray-600 uppercase tracking-wider leading-none">
 					Previously
 				</span>
@@ -290,6 +291,19 @@ const WorkingOn = () => (
 				>
 					<IconLogosElectron class="w-4 h-4 opacity-50 group-hover:opacity-100 transition-opacity duration-200" />
 					<span>ElectronPlayer</span>
+				</a>
+				<a
+					href="https://eryn.otbeaumont.me"
+					target="_blank"
+					rel="noopener"
+					class="group inline-flex items-center gap-1.5 text-sm text-gray-400 dark:text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 transition-colors duration-200 motion-safe:animate-[spawnIn_0.4s_0.3s_both]"
+				>
+					<img
+						src={erynLogoUrl}
+						alt=""
+						class="h-4 w-4 object-contain opacity-50 transition-opacity duration-200 group-hover:opacity-100 dark:invert"
+					/>
+					<span>Eryn</span>
 				</a>
 			</div>
 		</div>

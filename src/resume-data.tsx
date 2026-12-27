@@ -1,6 +1,5 @@
 import type { JSX } from "@solidjs/web";
 
-import erynLogoUrl from "./assets/eryn-logo.png";
 import everyplayLogoUrl from "./assets/everyplay-logo.svg";
 import imageUrl from "./assets/logo.jpeg";
 import mattraxLogoUrl from "./assets/matrax-logo.png";
@@ -633,22 +632,6 @@ export const projects: Project[] = [
 			},
 			{
 				href: "https://github.com/mattrax",
-				title: "GitHub",
-				icon: IconLogosGithubIcon,
-			},
-		],
-	},
-	{
-		name: "Eryn",
-		description: "Your personal agent in Discord",
-		href: "https://eryn.otbeaumont.me",
-		logo: erynLogoUrl,
-		logoClass: "dark:invert",
-		tier: 2,
-		repo: "oscartbeaumont/eryn",
-		links: [
-			{
-				href: "https://github.com/oscartbeaumont/eryn",
 				title: "GitHub",
 				icon: IconLogosGithubIcon,
 			},
