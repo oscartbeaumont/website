@@ -42,13 +42,14 @@ export default function Resume() {
 				<a class={`text-sm font-medium text-slate-600 ${linkClass}`} href="/">
 					← {profile.website}
 				</a>
-				<a
-					class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white no-underline transition-colors hover:bg-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800"
-					href="/oscar-beaumont-resume.pdf"
-					download
+				<button
+					type="button"
+					class="rounded-md bg-slate-900 px-4 py-2 text-sm font-medium text-white cursor-pointer transition-colors hover:bg-sky-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800"
+					onClick={() => window.print()}
+					title="Open the print dialog and choose “Save as PDF”"
 				>
 					Download PDF
-				</a>
+				</button>
 			</div>
 
 			<main
