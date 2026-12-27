@@ -8,7 +8,7 @@ import { openGraphImageSize } from "../constants";
 
 const title = "Oscar Beaumont";
 const description =
-	"I'm a software developer based in Perth, Australia. I am self-taught and love creating solutions to help people use technology effectively.";
+	"I'm a self-taught software engineer in Perth, Australia, working mostly in Rust, TypeScript and Tauri.";
 const canonical = "https://otbeaumont.me";
 
 export default function Layout(props: ParentProps) {
@@ -22,10 +22,7 @@ export default function Layout(props: ParentProps) {
 	return (
 		<>
 			<Title>Oscar Beaumont</Title>
-			<Meta
-				name="description"
-				content="I'm a software developer based in Perth, Australia. I am self-taught and love creating solutions to help people use technology effectively."
-			/>
+			<Meta name="description" content={description} />
 			<Link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="any" />
 			<Link rel="icon" type="image/png" sizes="32x32" href={favicon} />
 			{/* iOS ignores the ICO and, without this, the tab switcher falls back

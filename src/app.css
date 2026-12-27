@@ -5,6 +5,17 @@
 	margin: 0;
 }
 
+/* The document follows the visitor's theme, but the resume is always light. This
+   also colours what shows when scrolling past the ends of the page. */
+html:has(#resume) {
+	background: var(--color-slate-100);
+	color-scheme: light;
+
+	@media print {
+		background: white;
+	}
+}
+
 @custom-variant dark (
 	&:where([data-kb-theme="dark"], [data-kb-theme="dark"] *)
 );

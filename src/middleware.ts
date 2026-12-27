@@ -97,9 +97,9 @@ const middleware: StartMiddleware = async (event, next) => {
 				: `script-src 'strict-dynamic' 'nonce-${nonce}'`,
 			addyPage
 				? `img-src 'self' blob: data: https://tiles.openfreemap.org`
-				: url.pathname === "/invoicer"
-					? `img-src 'self' data:`
-					: `img-src 'self'`,
+				: // Client-side navigation keeps the first page's policy, so every page
+					// has to allow the images Vite inlines into the others.
+					`img-src 'self' data:`,
 			`style-src 'self' 'unsafe-inline'`,
 			`font-src 'self'`,
 			addyPage

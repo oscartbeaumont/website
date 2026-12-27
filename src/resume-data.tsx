@@ -3,6 +3,7 @@ import type { JSX } from "@solidjs/web";
 import everyplayLogoUrl from "./assets/everyplay-logo.svg";
 import imageUrl from "./assets/logo.jpeg";
 import mattraxLogoUrl from "./assets/matrax-logo.png";
+import moduleFederationLogoUrl from "./assets/module-federation-logo.svg";
 import spectaLogoUrl from "./assets/specta-logo.png";
 import {
 	BesuLogo,
@@ -28,9 +29,7 @@ export const profile = {
 	locationHref: "https://maps.app.goo.gl/5F1tMoTEUg9WpGXW8",
 	email: "oscar@otbeaumont.me",
 	phone: "+61 475 424 548",
-	phoneHref: "+61475424548",
 	website: "otbeaumont.me",
-	websiteHref: "https://otbeaumont.me",
 	github: {
 		label: "github.com/oscartbeaumont",
 		href: "https://github.com/oscartbeaumont",
@@ -43,14 +42,16 @@ export const profile = {
 		label: "@oscartbeaumont",
 		href: "https://twitter.com/oscartbeaumont",
 	},
-	/** The year the professional work history starts, used to age the summary. */
-	careerStart: 2020,
-	summary: (years: number) =>
-		`Self-taught software engineer with ${years}+ years of professional experience, building tools that make technology more useful. I work across the whole stack — from polished web and desktop interfaces to Rust cores, FFI layers and peer-to-peer networking — and enjoy the hard debugging problems in between.`,
+	/** Month the professional work history starts, as `YYYY-MM`. */
+	careerStart: "2020-08",
+	summary:
+		"I'm a software engineer working mostly in Rust, TypeScript and Tauri. I've worked professionally since 2020 on desktop and web apps, GPU rendering and peer-to-peer networking. I also maintain Specta, an open-source Rust library with over 10 million downloads.",
 } as const;
 
 export function yearsOfExperience(now = new Date()) {
-	return Math.max(0, now.getFullYear() - profile.careerStart);
+	const [year, month] = profile.careerStart.split("-").map(Number);
+	const months = (now.getFullYear() - year) * 12 + now.getMonth() + 1 - month;
+	return Math.max(0, Math.floor(months / 12));
 }
 
 export type Social = {
@@ -101,11 +102,7 @@ export type Skill = {
 	logo: Icon;
 	/** Extra classes for the logo, e.g. to size a wordmark differently from an icon. */
 	logoClass?: string;
-	group:
-		| "Languages"
-		| "Frontend & tooling"
-		| "Desktop & native"
-		| "Backend & platform";
+	group: "Languages" | "Frontend" | "Desktop & mobile" | "Backend & platform";
 	/** Whether it appears in the homepage marquee. */
 	featured?: boolean;
 	/** Whether it only appears in the homepage marquee, not the resume. */
@@ -139,53 +136,53 @@ export const skills: Skill[] = [
 		name: "SolidJS",
 		href: "https://www.solidjs.com",
 		logo: IconLogosSolidjsIcon,
-		group: "Frontend & tooling",
+		group: "Frontend",
 		featured: true,
 	},
 	{
 		name: "React",
 		href: "https://react.dev",
 		logo: IconLogosReact,
-		group: "Frontend & tooling",
+		group: "Frontend",
 	},
 	{
 		name: "Svelte",
 		href: "https://svelte.dev",
 		logo: IconLogosSvelteIcon,
-		group: "Frontend & tooling",
+		group: "Frontend",
 	},
 	{
 		name: "Next.js",
 		href: "https://nextjs.org",
 		logo: IconLogosNextjsIcon,
-		group: "Frontend & tooling",
+		group: "Frontend",
 	},
 	{
 		name: "Tailwind CSS",
 		href: "https://tailwindcss.com",
 		logo: IconLogosTailwindcssIcon,
-		group: "Frontend & tooling",
+		group: "Frontend",
 		featured: true,
 	},
 	{
 		name: "TanStack Query",
 		href: "https://tanstack.com/query",
 		logo: IconSimpleIconsTanstack,
-		group: "Frontend & tooling",
+		group: "Frontend",
 		featured: true,
 	},
 	{
 		name: "Vite",
 		href: "https://vitejs.dev",
 		logo: IconLogosVitejs,
-		group: "Frontend & tooling",
+		group: "Frontend",
 		featured: true,
 	},
 	{
 		name: "Kobalte",
 		href: "https://kobalte.dev",
 		logo: KobalteLogo,
-		group: "Frontend & tooling",
+		group: "Frontend",
 		featured: true,
 		homepageOnly: true,
 	},
@@ -193,7 +190,7 @@ export const skills: Skill[] = [
 		name: "Playwright",
 		href: "https://playwright.dev",
 		logo: IconLogosPlaywright,
-		group: "Frontend & tooling",
+		group: "Frontend",
 		featured: true,
 		homepageOnly: true,
 	},
@@ -202,7 +199,7 @@ export const skills: Skill[] = [
 		href: "https://ui-sdk.dev",
 		logo: UiSdkLogo,
 		logoClass: "w-16!",
-		group: "Frontend & tooling",
+		group: "Frontend",
 		featured: true,
 		homepageOnly: true,
 	},
@@ -211,26 +208,26 @@ export const skills: Skill[] = [
 		name: "Tauri",
 		href: "https://tauri.app",
 		logo: IconLogosTauri,
-		group: "Desktop & native",
+		group: "Desktop & mobile",
 		featured: true,
 	},
 	{
 		name: "Electron",
 		href: "https://www.electronjs.org",
 		logo: IconLogosElectron,
-		group: "Desktop & native",
+		group: "Desktop & mobile",
 	},
 	{
 		name: "React Native",
 		href: "https://reactnative.dev",
 		logo: IconLogosReact,
-		group: "Desktop & native",
+		group: "Desktop & mobile",
 	},
 	{
 		name: "wgpu",
 		href: "https://wgpu.rs",
 		logo: IconSimpleIconsWgpu,
-		group: "Desktop & native",
+		group: "Desktop & mobile",
 	},
 
 	{
@@ -275,7 +272,6 @@ export const skills: Skill[] = [
 		logo: IconLogosCloudflareIcon,
 		group: "Backend & platform",
 		featured: true,
-		homepageOnly: true,
 	},
 	{
 		name: "Effect",
@@ -290,7 +286,6 @@ export const skills: Skill[] = [
 		logo: IconSimpleIconsTokio,
 		group: "Backend & platform",
 		featured: true,
-		homepageOnly: true,
 	},
 	{
 		name: "tracing",
@@ -306,7 +301,6 @@ export const skills: Skill[] = [
 		logo: IconLogosDockerIcon,
 		group: "Backend & platform",
 		featured: true,
-		homepageOnly: true,
 	},
 	{
 		name: "PostgreSQL",
@@ -314,14 +308,13 @@ export const skills: Skill[] = [
 		logo: IconLogosPostgresql,
 		group: "Backend & platform",
 		featured: true,
-		homepageOnly: true,
 	},
 ];
 
 export const skillGroups = [
 	"Languages",
-	"Frontend & tooling",
-	"Desktop & native",
+	"Frontend",
+	"Desktop & mobile",
 	"Backend & platform",
 ] as const;
 
@@ -358,9 +351,7 @@ export const experience: Experience[] = [
 		end: "2026-11",
 		description: () => (
 			<>
-				Zephyr Cloud builds infrastructure to deploy Module Federation and micro
-				frontends, taking applications from code to globally available in under
-				a second. We are also working on{" "}
+				I built and maintained features for{" "}
 				<a
 					href="https://theaiplatform.app"
 					target="_blank"
@@ -368,35 +359,58 @@ export const experience: Experience[] = [
 					class="font-medium text-neutral-800 dark:text-neutral-200 hover:underline"
 				>
 					The AI Platform
-				</a>{" "}
-				a superapp for multi-agent, multi-human communication for maximizing
-				human potential across the entire organization.
+				</a>
+				, a communication app for teams and AI agents. I also used Module
+				Federation to support miniapps inside the app.
 			</>
 		),
 		highlights: [
-			"Built deployment infrastructure for Module Federation and micro frontends, taking applications from code to globally available in under a second.",
-			"Worked across platform and product on The AI Platform, a superapp for multi-agent, multi-human communication.",
+			"Built and maintained features for The AI Platform, a communication app for teams and AI agents.",
+			"Used Module Federation to support miniapps inside the app.",
 		],
-		resumeTech: ["TypeScript", "Module Federation", "Micro frontends"],
+		resumeTech: [
+			"TypeScript",
+			"React",
+			"Tauri",
+			"Specta",
+			"Module Federation",
+			"Micro frontends",
+		],
 		companyClass: "group-hover:text-[#7C3AED]",
+		technologies: [
+			{ name: "TypeScript", logo: IconLogosTypescriptIcon },
+			{ name: "React", logo: IconLogosReact },
+			{ name: "Tauri", logo: IconLogosTauri },
+			{
+				name: "Specta",
+				logo: (props) => <img src={spectaLogoUrl} alt="" class={props.class} />,
+			},
+			{
+				name: "Module Federation",
+				logo: (props) => (
+					<img src={moduleFederationLogoUrl} alt="" class={props.class} />
+				),
+			},
+		],
 	},
 	{
 		company: "Cap.so",
 		href: "https://cap.so",
-		position: "Contractor — Full Stack",
+		position: "Contractor (Full Stack)",
 		start: "2025-07",
 		end: "2025-11",
 		description: () =>
-			"Cap is an open source screen recording and sharing tool. I worked on the desktop application and web backend including working with GPU shaders to render higher quality cursors, building a tracking system for the progress of uploading files, overhauling the recording flow GUI, and moving the camera preview to native GPU rendering.",
+			"Cap is an open-source screen recorder. I worked on the desktop app and web backend. I used shaders to render higher-quality cursors, moved the camera preview to native GPU rendering, built progress tracking for uploads and worked on measuring and improving their reliability. I also worked on a new full-screen recording overlay that lets users select a window directly on screen.",
 		highlights: [
-			"Worked on the desktop app and web backend for an open-source screen recording and sharing tool.",
-			"Used GPU shaders to render higher-quality cursors and moved the camera preview to native GPU rendering.",
-			"Built upload progress tracking and overhauled the recording flow GUI.",
+			"Worked on the desktop app and web backend of an open-source screen recorder with 27k+ GitHub stars.",
+			"Used shaders to render higher-quality cursors and moved the camera preview to native GPU rendering.",
+			"Built progress tracking for uploads and worked on measuring and improving their reliability.",
+			"Worked on a new full-screen recording overlay that lets users select a window directly on screen.",
 		],
 		resumeTech: [
 			"Tauri",
 			"wgpu",
-			"Solid",
+			"SolidJS",
 			"Tailwind CSS",
 			"Next.js",
 			"PostHog",
@@ -414,14 +428,14 @@ export const experience: Experience[] = [
 	{
 		company: "CrabNebula",
 		href: "https://crabnebula.dev",
-		position: "Contractor — Full Stack",
+		position: "Contractor (Full Stack)",
 		start: "2025-04",
 		end: "2025-06",
 		description: () =>
-			"I worked on client projects, conducted Rust training sessions and contributed to open-source. I contributed to an AI chat-based computer automation application built in Tauri and also conducted training sessions for a 8-15 person development team on using Tauri and Rust effectively.",
+			"I worked on open source and client projects, including a Tauri app that automates computer tasks through AI chat. I also ran Rust and Tauri training for a development team of 8 to 15 people.",
 		highlights: [
-			"Delivered client projects and contributed to open source, including an AI chat-based computer automation app built with Tauri.",
-			"Ran Rust and Tauri training sessions for an 8–15 person development team.",
+			"Worked on open source and client projects, including a Tauri app that automates computer tasks through AI chat.",
+			"Ran Rust and Tauri training for a development team of 8 to 15 people.",
 		],
 		resumeTech: ["Rust", "Tauri", "TypeScript"],
 		companyClass: "group-hover:text-[#99B6FF]",
@@ -429,14 +443,14 @@ export const experience: Experience[] = [
 	{
 		company: "Spacedrive",
 		href: "https://spacedrive.com",
-		position: "Founding Engineer — Full Stack",
+		position: "Founding Engineer (Full Stack)",
 		start: "2022-05",
 		end: "2024-05",
 		description: () =>
-			"Building the file manager for the future. I worked on building the desktop application, Rust core for filesystem operations and peer to peer networking system. I also developed the system for us to ship our Rust core inside a React Native app.",
+			"Spacedrive is an open-source file manager. I helped build the desktop app, Rust core and peer-to-peer networking, and built the system for running the Rust core inside the React Native app, including the FFI layer.",
 		highlights: [
-			"Built the desktop app, the Rust core for filesystem operations and the peer-to-peer networking system.",
-			"Designed the system that ships the Rust core inside a React Native app, including the FFI layer.",
+			"Helped build the desktop app, Rust core and peer-to-peer networking for a file manager with 39k+ GitHub stars.",
+			"Built the system for running the Rust core inside the React Native app, including the FFI layer.",
 		],
 		resumeTech: ["Rust", "Tauri", "React", "React Native", "Tailwind CSS"],
 		companyClass:
@@ -449,15 +463,16 @@ export const experience: Experience[] = [
 		],
 	},
 	{
-		company: "Freelancer",
-		position: "Contractor — Full Stack",
+		company: "Freelance",
+		position: "Full Stack Developer",
 		start: "2020-08",
 		end: "2022-05",
 		description: () =>
-			"I worked with multiple clients to bring their vision to life. I built multiple Windows Device Management servers, a car dash camera manager application in Electron and worked on a modern web interface for managing a telephony system.",
+			"I built several Windows device management (MDM) servers, an Electron app for managing dashcams and a web interface for managing a telephony system. I also worked on Windows MDM microservices that integrate with existing Apple MDM software.",
 		highlights: [
-			"Built Windows device management servers, an Electron dashcam manager and a modern web interface for a telephony system.",
-			"Worked directly with clients to turn their requirements into shipped software.",
+			"Built several Windows device management (MDM) servers and an Electron app for managing dashcams.",
+			"Worked on Windows MDM microservices that integrate with existing Apple MDM software.",
+			"Built a web interface for managing a telephony system.",
 		],
 		resumeTech: [
 			"Go",
@@ -505,7 +520,7 @@ export function formatExperiencePeriod(job: Pick<Experience, "start" | "end">) {
 		return `${MONTHS[Number(month) - 1]} ${year}`;
 	};
 
-	return `${format(job.start)} — ${job.end ? format(job.end) : "Present"}`;
+	return `${format(job.start)} - ${job.end ? format(job.end) : "Present"}`;
 }
 
 /**
@@ -670,6 +685,41 @@ export const starRepos = [
 	),
 ];
 
+export type OpenSourceProject = {
+	name: string;
+	description: string;
+	/** Its address, or rounded-down adoption figures checked by hand in December 2026. */
+	detail?: string;
+};
+
+/** Open source work listed on the resume, most widely used first. */
+export const openSource: OpenSourceProject[] = [
+	{
+		name: "specta",
+		description: "Exports Rust types to TypeScript and other languages.",
+		detail: "10M+ downloads, 660+ GitHub stars",
+	},
+	{
+		name: "tauri-specta",
+		description: "Type-safe Tauri commands for TypeScript frontends.",
+		detail: "2.7M+ downloads, 820+ GitHub stars",
+	},
+	{
+		name: "rspc",
+		description: "End-to-end type-safe APIs for Rust and TypeScript.",
+		detail: "100k+ downloads, 1.3k+ GitHub stars",
+	},
+	{
+		name: "Everyplay",
+		description: "Music listening stats, history and backup.",
+		detail: "everyplay.otbeaumont.me",
+	},
+	{
+		name: "Tauri",
+		description: "Working Group member.",
+	},
+];
+
 export type Education = {
 	qualification: string;
 	institution: string;
@@ -679,7 +729,7 @@ export type Education = {
 
 export const education: Education[] = [
 	{
-		qualification: "High School Diploma",
+		qualification: "Western Australian Certificate of Education (WACE)",
 		institution: "Bunbury Cathedral Grammar School",
 		period: "2020",
 		location: "Bunbury, WA",
