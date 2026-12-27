@@ -44,7 +44,7 @@ export const profile = {
 	/** Month the professional work history starts, as `YYYY-MM`. */
 	careerStart: "2020-08",
 	summary:
-		"Software engineer specialising in Rust, TypeScript and Tauri, building software professionally since 2020. I work across the whole stack, from polished desktop and web interfaces to Rust cores, GPU rendering and peer-to-peer networking. I also maintain Specta, an open-source Rust library with over 10 million downloads.",
+		"I'm a software engineer working mostly in Rust, TypeScript and Tauri. I've been writing software professionally since 2020, including desktop and web apps, GPU rendering and peer-to-peer networking. I also maintain Specta, an open-source Rust library with over 10 million downloads.",
 } as const;
 
 export function yearsOfExperience(now = new Date()) {
@@ -366,8 +366,8 @@ export const experience: Experience[] = [
 			</>
 		),
 		highlights: [
-			"Worked across platform and product on The AI Platform, a superapp for multi-agent, multi-human communication.",
-			"Worked with Module Federation to support miniapps within the platform.",
+			"Worked on The AI Platform, an app where teams and AI agents can communicate with each other.",
+			"Used Module Federation to support miniapps inside the app.",
 		],
 		resumeTech: [
 			"TypeScript",
@@ -382,15 +382,15 @@ export const experience: Experience[] = [
 	{
 		company: "Cap.so",
 		href: "https://cap.so",
-		position: "Contractor — Full Stack",
+		position: "Contractor (Full Stack)",
 		start: "2025-07",
 		end: "2025-11",
 		description: () =>
 			"Cap is an open source screen recording and sharing tool. I worked on the desktop application and web backend including working with GPU shaders to render higher quality cursors, building a tracking system for the progress of uploading files, overhauling the recording flow GUI, and moving the camera preview to native GPU rendering.",
 		highlights: [
 			"Worked on the desktop app and web backend of an open-source screen recorder with 27k+ GitHub stars.",
-			"Improved cursor quality with GPU shaders and moved the camera preview to native GPU rendering.",
-			"Built upload progress tracking and overhauled the recording flow UI.",
+			"Used GPU shaders to render higher quality cursors and moved the camera preview to native GPU rendering.",
+			"Built progress tracking for file uploads and overhauled the recording UI.",
 		],
 		resumeTech: [
 			"Tauri",
@@ -413,14 +413,14 @@ export const experience: Experience[] = [
 	{
 		company: "CrabNebula",
 		href: "https://crabnebula.dev",
-		position: "Contractor — Full Stack",
+		position: "Contractor (Full Stack)",
 		start: "2025-04",
 		end: "2025-06",
 		description: () =>
 			"I worked on client projects, conducted Rust training sessions and contributed to open-source. I contributed to an AI chat-based computer automation application built in Tauri and also conducted training sessions for a 8-15 person development team on using Tauri and Rust effectively.",
 		highlights: [
-			"Contributed to client projects, open source and an AI chat-based computer automation app in Tauri.",
-			"Ran Rust and Tauri training sessions for an 8–15 person development team.",
+			"Worked on client projects, open source and a Tauri app that automates computer tasks through AI chat.",
+			"Ran Rust and Tauri training for a development team of 8 to 15 people.",
 		],
 		resumeTech: ["Rust", "Tauri", "TypeScript"],
 		companyClass: "group-hover:text-[#99B6FF]",
@@ -428,14 +428,14 @@ export const experience: Experience[] = [
 	{
 		company: "Spacedrive",
 		href: "https://spacedrive.com",
-		position: "Founding Engineer — Full Stack",
+		position: "Founding Engineer (Full Stack)",
 		start: "2022-05",
 		end: "2024-05",
 		description: () =>
 			"Building the file manager for the future. I worked on building the desktop application, Rust core for filesystem operations and peer to peer networking system. I also developed the system for us to ship our Rust core inside a React Native app.",
 		highlights: [
-			"Built the desktop app, Rust core and peer-to-peer networking for a file manager with 39k+ GitHub stars.",
-			"Designed the system that ships the Rust core inside a React Native app, including the FFI layer.",
+			"Helped build the desktop app, Rust core and peer-to-peer networking for a file manager with 39k+ GitHub stars.",
+			"Built the system for running the Rust core inside the React Native app, including the FFI layer.",
 		],
 		resumeTech: ["Rust", "Tauri", "React", "React Native", "Tailwind CSS"],
 		companyClass:
@@ -455,8 +455,8 @@ export const experience: Experience[] = [
 		description: () =>
 			"I worked with multiple clients to bring their vision to life. I built multiple Windows Device Management servers, a car dash camera manager application in Electron and worked on a modern web interface for managing a telephony system.",
 		highlights: [
-			"Built Windows device management servers, an Electron dashcam manager and a telephony web interface.",
-			"Worked directly with clients to turn their requirements into shipped software.",
+			"Built several Windows device management servers and an Electron app for managing dashcams.",
+			"Worked on a web interface for managing a telephony system.",
 		],
 		resumeTech: [
 			"Go",
@@ -504,7 +504,7 @@ export function formatExperiencePeriod(job: Pick<Experience, "start" | "end">) {
 		return `${MONTHS[Number(month) - 1]} ${year}`;
 	};
 
-	return `${format(job.start)} — ${job.end ? format(job.end) : "Present"}`;
+	return `${format(job.start)} - ${job.end ? format(job.end) : "Present"}`;
 }
 
 /**
