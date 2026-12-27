@@ -27,7 +27,7 @@ const linkClass =
 
 export default function Resume() {
 	return (
-		<div class="min-h-screen scheme-light bg-slate-100 font-[Inter_Variable,ui-sans-serif,system-ui,sans-serif] text-slate-900 antialiased sm:px-5 sm:py-7 print:min-h-0 print:bg-white print:p-0">
+		<div class="min-h-screen font-[Inter_Variable,ui-sans-serif,system-ui,sans-serif] text-slate-900 antialiased sm:px-5 sm:py-7 print:min-h-0 print:p-0">
 			<Title>Oscar Beaumont Resume</Title>
 			<Meta
 				name="description"

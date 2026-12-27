@@ -5,11 +5,14 @@
 	margin: 0;
 }
 
-/* The document follows the visitor's theme, but the resume is always light. */
-@media print {
-	html:has(#resume) {
+/* The document follows the visitor's theme, but the resume is always light. This
+   also colours what shows when scrolling past the ends of the page. */
+html:has(#resume) {
+	background: var(--color-slate-100);
+	color-scheme: light;
+
+	@media print {
 		background: white;
-		color-scheme: light;
 	}
 }
 
