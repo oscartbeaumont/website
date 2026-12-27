@@ -350,9 +350,7 @@ export const experience: Experience[] = [
 		end: "2026-11",
 		description: () => (
 			<>
-				Zephyr Cloud builds infrastructure to deploy Module Federation and micro
-				frontends, taking applications from code to globally available in under
-				a second. We are also working on{" "}
+				I built and maintained features for{" "}
 				<a
 					href="https://theaiplatform.app"
 					target="_blank"
@@ -360,9 +358,9 @@ export const experience: Experience[] = [
 					class="font-medium text-neutral-800 dark:text-neutral-200 hover:underline"
 				>
 					The AI Platform
-				</a>{" "}
-				a superapp for multi-agent, multi-human communication for maximizing
-				human potential across the entire organization.
+				</a>
+				, a communication app for teams and AI agents. I also used Module
+				Federation to support miniapps inside the app.
 			</>
 		),
 		highlights: [
