@@ -12,10 +12,19 @@ import {
 	Show,
 	useContext,
 } from "solid-js";
+import IconArrowTrendingUp from "~icons/heroicons/arrow-trending-up-20-solid.jsx";
 import IconArrowUpRight from "~icons/heroicons/arrow-up-right20-solid.jsx";
+import IconCube from "~icons/heroicons/cube-20-solid.jsx";
+import IconSquares from "~icons/heroicons/squares-2x2-20-solid.jsx";
+import IconStar from "~icons/heroicons/star-20-solid.jsx";
 
 import erynLogoUrl from "../../assets/eryn-logo.png";
 import { createDateNow } from "../../date";
+import type { OpenSourceStats } from "../../open-source";
+import {
+	createOpenSourceStats,
+	OpenSourceSnapshot,
+} from "../../open-source-stats";
 import {
 	type Experience as ExperienceItem,
 	experience,
@@ -50,6 +59,7 @@ const StarCountsContext = createContext<Accessor<StarCounts>>();
 
 export default function Home() {
 	const initialStarCounts = readStarCounts();
+	const openSource = createOpenSourceStats();
 	const [starCounts, setStarCounts] =
 		createSignal<StarCounts>(initialStarCounts);
 
@@ -85,11 +95,13 @@ export default function Home() {
 				<About />
 				<WorkingOn />
 				<Skills />
+				<OpenSource stats={openSource.stats} />
 				<Experience />
 				<Contact />
 			</Layout>
 			{/* Hands the server's counts to hydration so the badges do not pop in. */}
 			<div hidden data-star-counts={JSON.stringify(initialStarCounts)} />
+			<OpenSourceSnapshot value={openSource.initial} />
 		</StarCountsContext>
 	);
 }
@@ -208,8 +220,7 @@ function About() {
 						TypeScript
 					</a>
 					. I've spent {years()} years building desktop and web apps, and I also
-					maintain Specta, an open-source Rust library with over 10 million
-					downloads.
+					maintain Specta, an open-source Rust library.
 				</p>
 			</div>
 		</section>
@@ -865,6 +876,121 @@ const Contact = () => (
 			</p>
 		</div>
 	</section>
+);
+
+/** `46451048` reads as `46.5M`, so the stats stay narrow on small screens. */
+function formatCount(count: number) {
+	if (count >= 1_000_000_000) return `${(count / 1_000_000_000).toFixed(1)}B`;
+	if (count >= 1_000_000) return `${(count / 1_000_000).toFixed(1)}M`;
+	if (count >= 1_000) return `${(count / 1_000).toFixed(1)}k`;
+	return String(count);
+}
+
+function OpenSource(props: { stats: Accessor<OpenSourceStats> }) {
+	const stats = props.stats;
+
+	return (
+		<Show when={stats().crates || stats().github}>
+			<section class="pb-8">
+				<SectionTitle compact>Open source</SectionTitle>
+
+				<div class="grid grid-cols-2 gap-x-6 gap-y-6 sm:ml-6 sm:grid-cols-4">
+					<Show when={stats().crates}>
+						{(crates) => (
+							<>
+								<OpenSourceStat
+									href="https://crates.io/users/oscartbeaumont"
+									icon={IconCube}
+									accent="crates"
+									label="Downloads"
+									value={formatCount(crates().total)}
+									detail="all time on crates.io"
+									title={`${crates().total.toLocaleString("en-US")} downloads on crates.io`}
+									index={0}
+								/>
+								<OpenSourceStat
+									href="https://crates.io/users/oscartbeaumont"
+									icon={IconArrowTrendingUp}
+									accent="crates"
+									label="Last 90 days"
+									value={formatCount(crates().recent)}
+									detail="recent downloads"
+									title={`${crates().recent.toLocaleString("en-US")} downloads in the last 90 days`}
+									index={1}
+								/>
+								<OpenSourceStat
+									href="https://crates.io/users/oscartbeaumont"
+									icon={IconSquares}
+									accent="crates"
+									label="Crates"
+									value={String(crates().crates)}
+									detail="published to crates.io"
+									index={2}
+								/>
+							</>
+						)}
+					</Show>
+					<Show when={stats().github}>
+						{(github) => (
+							<OpenSourceStat
+								href="https://github.com/oscartbeaumont?tab=repositories&sort=stargazers"
+								icon={IconStar}
+								accent="stars"
+								label="GitHub stars"
+								value={formatCount(github().stars)}
+								detail={`across ${github().repos} repositories`}
+								title={`${github().stars.toLocaleString("en-US")} stars across oscartbeaumont, specta-rs and mattrax`}
+								index={3}
+							/>
+						)}
+					</Show>
+				</div>
+			</section>
+		</Show>
+	);
+}
+
+const OpenSourceStat = (props: {
+	href: string;
+	icon: (props: { class?: string; "aria-hidden"?: "true" }) => JSX.Element;
+	accent: "crates" | "stars";
+	label: string;
+	value: string;
+	detail: string;
+	title?: string;
+	index: number;
+}) => (
+	<a
+		href={props.href}
+		target="_blank"
+		rel="noopener"
+		title={props.title}
+		class="group flex min-w-0 flex-col border-l border-gray-200 pl-4 transition-colors duration-300 hover:border-gray-400 motion-safe:animate-[riseIn_0.5s_ease-out_backwards] dark:border-gray-800 dark:hover:border-gray-600"
+		style={{ "animation-delay": `${props.index * 70}ms` }}
+	>
+		<span class="flex items-center gap-1.5 font-mono text-[10px] tracking-[0.12em] whitespace-nowrap text-gray-400 uppercase dark:text-gray-500">
+			{props.icon({
+				class: clsx(
+					"h-3 w-3 shrink-0 transition-colors duration-200",
+					props.accent === "crates"
+						? "group-hover:text-[#F74C00]"
+						: "group-hover:text-amber-500 dark:group-hover:text-amber-400",
+				),
+				"aria-hidden": "true",
+			})}
+			{props.label}
+		</span>
+		<span class="mt-2 flex items-center gap-1 text-3xl leading-none font-semibold tracking-tight text-gray-900 tabular-nums dark:text-gray-100">
+			{props.value}
+			<IconArrowUpRight
+				class="h-4 w-4 shrink-0 self-start text-gray-400 opacity-0 transition-opacity duration-200 group-hover:opacity-100 dark:text-gray-500"
+				aria-hidden="true"
+			/>
+		</span>
+		<span class="mt-1.5 truncate text-[12.5px] text-gray-500 dark:text-gray-400">
+			{props.detail}
+		</span>
+	</a>
 );
 
 function Footer() {

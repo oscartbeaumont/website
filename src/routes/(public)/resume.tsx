@@ -3,12 +3,17 @@ import "@fontsource-variable/inter";
 import { For, type ParentProps, Show } from "solid-js";
 
 import {
+	createOpenSourceStats,
+	OpenSourceSnapshot,
+} from "../../open-source-stats";
+import {
 	awards,
 	education,
 	experience,
 	formatExperiencePeriod,
 	openSource,
 	profile,
+	resumeSummary,
 	skillGroups,
 	skills,
 } from "../../resume-data";
@@ -26,6 +31,8 @@ const linkClass =
 	"no-underline hover:text-sky-800 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-800";
 
 export default function Resume() {
+	const openSourceStats = createOpenSourceStats();
+
 	return (
 		<div class="min-h-screen font-[Inter_Variable,ui-sans-serif,system-ui,sans-serif] text-slate-900 antialiased sm:px-5 sm:py-7 print:min-h-0 print:p-0">
 			<Title>Oscar Beaumont Resume</Title>
@@ -76,7 +83,9 @@ export default function Resume() {
 							)}
 						</For>
 					</ul>
-					<p class="mt-3 text-pretty text-slate-700">{profile.summary}</p>
+					<p class="mt-3 text-pretty text-slate-700">
+						{resumeSummary(openSourceStats.stats().crates?.total)}
+					</p>
 				</header>
 
 				<Section title="Experience">
@@ -169,6 +178,7 @@ export default function Resume() {
 					</ul>
 				</Section>
 			</main>
+			<OpenSourceSnapshot value={openSourceStats.initial} />
 		</div>
 	);
 }

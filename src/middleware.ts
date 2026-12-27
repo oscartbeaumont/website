@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
-import type { StartMiddleware } from "@solidjs/vite-plugin";
 import _headers from "virtual:_headers";
+import type { StartMiddleware } from "@solidjs/vite-plugin";
 import { handleAddyApi } from "./addy/api";
 import { isAuthenticated } from "./addy/auth";
 import { handleAddyCover, handleAddyImage } from "./addy/images";
@@ -8,6 +8,7 @@ import { manifestResponse } from "./addy/manifest";
 import { NO_INDEX } from "./addy/robots";
 import { listLegacyForApi } from "./addy/store";
 import { isAddySite } from "./host";
+import { getOpenSourceStats } from "./open-source";
 import { handlePostHog } from "./routes/ph_4DkU/[...rest]";
 import { getStarCounts } from "./stars";
 
@@ -66,6 +67,22 @@ const middleware: StartMiddleware = async (event, next) => {
 		});
 	}
 
+	// Same contract as `/api/stars`: refresh the baked-in open source totals
+	// after hydration without waiting for the year-long HTML cache to expire.
+	if (request.method === "GET" && url.pathname === "/api/open-source") {
+		const stats = await getOpenSourceStats();
+		const complete = stats.crates !== null && stats.github !== null;
+		return Response.json(stats, {
+			headers: complete
+				? {
+						"Cache-Control": "public, max-age=300",
+						"Cloudflare-CDN-Cache-Control": "public, max-age=300",
+						"X-Robots-Tag": NO_INDEX,
+					}
+				: { "Cache-Control": "no-store", "X-Robots-Tag": NO_INDEX },
+		});
+	}
+
 	const nonce = randomBytes(16).toString("base64");
 	event.locals.nonce = nonce;
 	// The album renders its signed-in or signed-out page on the server, so a
@@ -80,9 +97,16 @@ const middleware: StartMiddleware = async (event, next) => {
 	if (albumPath)
 		event.locals.addyAuthenticated = await isAuthenticated(request);
 	// The homepage paints the counts into the cached HTML, then refreshes them
-	// from `/api/stars` once hydrated. The album does not show projects.
+	// from `/api/stars` and `/api/open-source` once hydrated. The album does not
+	// show projects.
 	if (url.pathname === "/" && !isAddySite())
-		event.locals.starCounts = await getStarCounts();
+		[event.locals.starCounts, event.locals.openSource] = await Promise.all([
+			getStarCounts(),
+			getOpenSourceStats(),
+		]);
+	// The resume's summary quotes the same crates.io total.
+	if (url.pathname === "/resume")
+		event.locals.openSource = await getOpenSourceStats();
 	const response = await next();
 	// Nothing about the album belongs in a search result, and the header is the
 	// half of that a crawler sees before it has parsed anything.
@@ -149,7 +173,7 @@ const middleware: StartMiddleware = async (event, next) => {
 			headers: response.headers,
 		});
 	return response;
-}
+};
 
 function preventCaching(response: Response) {
 	// Some upstream responses (for example `fetch` results from PostHog) have

@@ -45,8 +45,30 @@ export const profile = {
 	/** Month the professional work history starts, as `YYYY-MM`. */
 	careerStart: "2020-08",
 	summary:
-		"I'm a software engineer working mostly in Rust, TypeScript and Tauri. I've worked professionally since 2020 on desktop and web apps, GPU rendering and peer-to-peer networking. I also maintain Specta, an open-source Rust library with over 10 million downloads.",
+		"I'm a software engineer working mostly in Rust, TypeScript and Tauri. I've worked professionally since 2020 on desktop and web apps, GPU rendering and peer-to-peer networking.",
 } as const;
+
+/**
+ * The resume's summary, closing with the crates.io total the homepage's open
+ * source section shows. The total covers every crate published, so it is
+ * credited to Specta and the rest rather than to Specta alone, and rounded
+ * down so the claim stays true as written.
+ */
+export function resumeSummary(crateDownloads: number | undefined) {
+	const openSource =
+		crateDownloads === undefined
+			? "I also maintain Specta and other open-source Rust crates."
+			: `I also maintain Specta and other open-source Rust crates, with over ${formatDownloadsInWords(crateDownloads)} downloads on crates.io.`;
+	return `${profile.summary} ${openSource}`;
+}
+
+/** `46451048` reads as `46 million`: rounded down, so "over" stays true. */
+function formatDownloadsInWords(downloads: number) {
+	if (downloads >= 1_000_000)
+		return `${Math.floor(downloads / 1_000_000)} million`;
+	if (downloads >= 1_000) return `${Math.floor(downloads / 1_000)} thousand`;
+	return String(downloads);
+}
 
 export function yearsOfExperience(now = new Date()) {
 	const [year, month] = profile.careerStart.split("-").map(Number);
