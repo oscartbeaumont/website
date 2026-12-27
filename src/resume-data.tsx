@@ -468,11 +468,11 @@ export const experience: Experience[] = [
 		start: "2020-08",
 		end: "2022-05",
 		description: () =>
-			"I built several Windows device management (MDM) servers, including integrations with existing Apple MDM software. I also built an Electron app for managing dashcams and a web interface for managing a telephony system.",
+			"I built several Windows device management (MDM) servers, including integrations with existing Apple MDM software. I also built an Electron and Svelte app for managing dashcams, using native code to extract media metadata, and a React interface for managing a telephony system with a Python FastAPI backend.",
 		highlights: [
 			"Built several Windows device management (MDM) servers, including integrations with existing Apple MDM software.",
-			"Built an Electron app for managing dashcams.",
-			"Built a web interface for managing a telephony system.",
+			"Built an Electron and Svelte app for managing dashcams, using native code to extract media metadata.",
+			"Built a React interface for managing a telephony system, working with a Python FastAPI backend.",
 		],
 		resumeTech: [
 			"Go",
@@ -482,6 +482,7 @@ export const experience: Experience[] = [
 			"Next.js",
 			"Tailwind CSS",
 			"Python",
+			"FastAPI",
 		],
 		companyClass:
 			"group-hover:text-neutral-700 dark:group-hover:text-neutral-300",
@@ -495,6 +496,7 @@ export const experience: Experience[] = [
 			{ name: "Next", logo: IconLogosNextjsIcon },
 			{ name: "Tailwind", logo: IconLogosTailwindcssIcon },
 			{ name: "Python", logo: IconLogosPython },
+			{ name: "FastAPI", logo: IconLogosFastapiIcon },
 		],
 	},
 ];

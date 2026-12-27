@@ -24,6 +24,7 @@ declare global {
   const IconLogosDockerIcon: typeof import('~icons/logos/docker-icon.jsx').default
   const IconLogosEffect: typeof import('~icons/logos/effect.jsx').default
   const IconLogosElectron: typeof import('~icons/logos/electron.jsx').default
+  const IconLogosFastapiIcon: typeof import('~icons/logos/fastapi-icon.jsx').default
   const IconLogosGithubIcon: typeof import('~icons/logos/github-icon.jsx').default
   const IconLogosGo: typeof import('~icons/logos/go.jsx').default
   const IconLogosLinkedinIcon: typeof import('~icons/logos/linkedin-icon.jsx').default
