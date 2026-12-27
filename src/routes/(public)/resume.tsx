@@ -13,34 +13,13 @@ import {
 	skills,
 } from "../../resume-data";
 
+// Written out in full rather than linked, so nothing is lost on paper.
 const contacts = [
-	{
-		label: profile.email,
-		href: `mailto:${profile.email}`,
-		icon: IconHeroiconsEnvelope,
-	},
-	{
-		label: profile.phone,
-		href: `tel:${profile.phoneHref}`,
-		icon: IconHeroiconsPhone,
-	},
-	{
-		label: profile.website,
-		href: profile.websiteHref,
-		icon: IconHeroiconsGlobeAlt,
-	},
-	{
-		label: "oscartbeaumont",
-		title: "GitHub: oscartbeaumont",
-		href: profile.github.href,
-		icon: IconLogosGithubIcon,
-	},
-	{
-		label: "oscartbeaumont",
-		title: "LinkedIn: oscartbeaumont",
-		href: profile.linkedin.href,
-		icon: IconLogosLinkedinIcon,
-	},
+	{ label: profile.email, icon: IconHeroiconsEnvelope },
+	{ label: profile.phone, icon: IconHeroiconsPhone },
+	{ label: profile.website, icon: IconHeroiconsGlobeAlt },
+	{ label: profile.github.label, icon: IconLogosGithubIcon },
+	{ label: profile.linkedin.label, icon: IconLogosLinkedinIcon },
 ];
 
 const linkClass =
@@ -79,22 +58,15 @@ export default function Resume() {
 					<p class="mt-0.5 text-base font-medium text-sky-800">
 						{profile.role} · {profile.location}
 					</p>
-					<ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-slate-600 sm:text-xs min-[840px]:justify-between min-[840px]:gap-x-2 print:justify-between print:gap-x-2">
+					<ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-slate-600 sm:text-xs md:grid md:grid-cols-[repeat(3,auto)] md:justify-start md:gap-x-8 print:grid print:grid-cols-[repeat(3,auto)] print:justify-start print:gap-x-8">
 						<For each={contacts}>
 							{(contact) => (
-								<li>
-									<a
-										class={`inline-flex items-center gap-1.5 ${linkClass}`}
-										href={contact.href}
-										title={contact.title}
-										aria-label={contact.title}
-									>
-										{contact.icon({
-											class: "size-3.5 shrink-0",
-											"aria-hidden": "true",
-										})}
-										{contact.label}
-									</a>
+								<li class="inline-flex items-center gap-1.5">
+									{contact.icon({
+										class: "size-3.5 shrink-0",
+										"aria-hidden": "true",
+									})}
+									{contact.label}
 								</li>
 							)}
 						</For>
@@ -135,12 +107,10 @@ export default function Resume() {
 						<For each={openSource}>
 							{(project) => (
 								<li class="min-[840px]:grid min-[840px]:grid-cols-[6.5rem_minmax(0,1fr)_auto] min-[840px]:items-baseline min-[840px]:gap-x-3 print:grid print:grid-cols-[6.5rem_minmax(0,1fr)_auto] print:items-baseline print:gap-x-3">
-									<a class={`font-semibold ${linkClass}`} href={project.href}>
-										{project.name}
-									</a>
+									<p class="font-semibold">{project.name}</p>
 									<p>{project.description}</p>
-									<Show when={project.reach}>
-										<p class="text-xs text-slate-600">{project.reach}</p>
+									<Show when={project.detail}>
+										<p class="text-xs text-slate-600">{project.detail}</p>
 									</Show>
 								</li>
 							)}

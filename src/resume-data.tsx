@@ -28,9 +28,7 @@ export const profile = {
 	locationHref: "https://maps.app.goo.gl/5F1tMoTEUg9WpGXW8",
 	email: "oscar@otbeaumont.me",
 	phone: "+61 475 424 548",
-	phoneHref: "+61475424548",
 	website: "otbeaumont.me",
-	websiteHref: "https://otbeaumont.me",
 	github: {
 		label: "github.com/oscartbeaumont",
 		href: "https://github.com/oscartbeaumont",
@@ -368,7 +366,7 @@ export const experience: Experience[] = [
 			</>
 		),
 		highlights: [
-			"Built deployment infrastructure for Module Federation and micro frontends, taking applications from code to globally available in under a second.",
+			"Worked with Module Federation on a platform for deploying micro frontends.",
 			"Worked across platform and product on The AI Platform, a superapp for multi-agent, multi-human communication.",
 		],
 		resumeTech: ["TypeScript", "Module Federation", "Micro frontends"],
@@ -667,9 +665,8 @@ export const starRepos = [
 export type OpenSourceProject = {
 	name: string;
 	description: string;
-	href: string;
-	/** Rounded-down adoption figures, checked by hand in December 2026. */
-	reach?: string;
+	/** Its address, or rounded-down adoption figures checked by hand in December 2026. */
+	detail?: string;
 };
 
 /** Open source work listed on the resume, most widely used first. */
@@ -677,30 +674,26 @@ export const openSource: OpenSourceProject[] = [
 	{
 		name: "specta",
 		description: "Export Rust types to TypeScript and other languages.",
-		href: "https://github.com/specta-rs/specta",
-		reach: "10M+ downloads, 660+ GitHub stars",
+		detail: "10M+ downloads, 660+ GitHub stars",
 	},
 	{
 		name: "tauri-specta",
 		description: "Type-safe Tauri commands for TypeScript frontends.",
-		href: "https://github.com/specta-rs/tauri-specta",
-		reach: "2.7M+ downloads, 820+ GitHub stars",
+		detail: "2.7M+ downloads, 820+ GitHub stars",
 	},
 	{
 		name: "rspc",
 		description: "End-to-end type-safe APIs for Rust and TypeScript.",
-		href: "https://github.com/specta-rs/rspc",
-		reach: "100k+ downloads, 1.3k+ GitHub stars",
+		detail: "100k+ downloads, 1.3k+ GitHub stars",
 	},
 	{
 		name: "Everyplay",
 		description: "Music listening stats, history and backup.",
-		href: "https://everyplay.otbeaumont.me",
+		detail: "everyplay.otbeaumont.me",
 	},
 	{
 		name: "Tauri",
 		description: "Working Group member.",
-		href: "https://tauri.app",
 	},
 ];
 
@@ -713,7 +706,7 @@ export type Education = {
 
 export const education: Education[] = [
 	{
-		qualification: "High School Diploma",
+		qualification: "Western Australian Certificate of Education (WACE)",
 		institution: "Bunbury Cathedral Grammar School",
 		period: "2020",
 		location: "Bunbury, WA",
