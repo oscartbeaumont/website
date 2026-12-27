@@ -2,7 +2,7 @@
 // "Download PDF" link. Run it again whenever the resume changes.
 
 import { execFileSync } from "node:child_process";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -32,5 +32,10 @@ try {
 } finally {
 	rmSync(profileDir, { recursive: true, force: true });
 }
+
+const pages =
+	readFileSync(output, "latin1").match(/\/Type\s*\/Page\b/g)?.length ?? 0;
+if (pages !== 1)
+	throw new Error(`Expected a one page resume, but it has ${pages} pages`);
 
 console.log(`Wrote ${output}`);

@@ -46,7 +46,7 @@ export const profile = {
 	/** Month the professional work history starts, as `YYYY-MM`. */
 	careerStart: "2020-08",
 	summary:
-		"Software engineer specialising in Rust, TypeScript and Tauri, building software professionally since 2020. I work across the whole stack, from polished desktop and web interfaces to Rust cores, GPU rendering and peer-to-peer networking. I also maintain Specta, a family of open-source Rust crates with over 13 million downloads.",
+		"Software engineer specialising in Rust, TypeScript and Tauri, building software professionally since 2020. I work across the whole stack, from polished desktop and web interfaces to Rust cores, GPU rendering and peer-to-peer networking. I also maintain Specta, an open-source Rust library with over 10 million downloads.",
 } as const;
 
 export function yearsOfExperience(now = new Date()) {
@@ -414,7 +414,7 @@ export const experience: Experience[] = [
 		description: () =>
 			"I worked on client projects, conducted Rust training sessions and contributed to open-source. I contributed to an AI chat-based computer automation application built in Tauri and also conducted training sessions for a 8-15 person development team on using Tauri and Rust effectively.",
 		highlights: [
-			"Delivered client projects and open-source work, including an AI chat-based computer automation app in Tauri.",
+			"Contributed to client projects, open source and an AI chat-based computer automation app in Tauri.",
 			"Ran Rust and Tauri training sessions for an 8–15 person development team.",
 		],
 		resumeTech: ["Rust", "Tauri", "TypeScript"],

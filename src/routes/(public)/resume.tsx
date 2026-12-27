@@ -79,7 +79,7 @@ export default function Resume() {
 					<p class="mt-0.5 text-base font-medium text-sky-800">
 						{profile.role} · {profile.location}
 					</p>
-					<ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-slate-600 sm:justify-between sm:gap-x-2 sm:text-xs">
+					<ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-slate-600 sm:text-xs min-[840px]:justify-between min-[840px]:gap-x-2 print:justify-between print:gap-x-2">
 						<For each={contacts}>
 							{(contact) => (
 								<li>
@@ -131,10 +131,10 @@ export default function Resume() {
 				</Section>
 
 				<Section title="Open source">
-					<ul class="flex flex-col gap-2 sm:gap-0.5">
+					<ul class="flex flex-col gap-2 min-[840px]:gap-0.5 print:gap-0.5">
 						<For each={openSource}>
 							{(project) => (
-								<li class="sm:grid sm:grid-cols-[6.5rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-x-3">
+								<li class="min-[840px]:grid min-[840px]:grid-cols-[6.5rem_minmax(0,1fr)_auto] min-[840px]:items-baseline min-[840px]:gap-x-3 print:grid print:grid-cols-[6.5rem_minmax(0,1fr)_auto] print:items-baseline print:gap-x-3">
 									<a class={`font-semibold ${linkClass}`} href={project.href}>
 										{project.name}
 									</a>
