@@ -391,7 +391,7 @@ export const experience: Experience[] = [
 			"Worked on the desktop app and web backend of an open-source screen recorder with 27k+ GitHub stars.",
 			"Used GPU shaders to render higher quality cursors and moved the camera preview to native GPU rendering.",
 			"Built progress tracking for uploads, and worked on tracking and improving upload reliability.",
-			"Overhauled the recording UI.",
+			"Worked on a new full-screen recording overlay that lets users select a window directly on screen.",
 		],
 		resumeTech: [
 			"Tauri",
