@@ -432,10 +432,10 @@ export const experience: Experience[] = [
 		start: "2025-04",
 		end: "2025-06",
 		description: () =>
-			"I worked on open source and client projects, including a Tauri app that automates computer tasks through AI chat. I also ran Rust and Tauri training for a development team of 8 to 15 people.",
+			"I worked on open source and client projects, including a Tauri app that automates computer tasks through AI chat. I also ran Rust and Tauri training for a development team of 8 to 15 people, covering best practices and lessons from building large projects.",
 		highlights: [
 			"Worked on open source and client projects, including a Tauri app that automates computer tasks through AI chat.",
-			"Ran Rust and Tauri training for a development team of 8 to 15 people.",
+			"Trained 8 to 15 developers on Rust and Tauri best practices, sharing lessons from large projects.",
 		],
 		resumeTech: ["Rust", "Tauri", "TypeScript"],
 		companyClass: "group-hover:text-[#99B6FF]",
