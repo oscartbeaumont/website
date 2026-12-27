@@ -456,7 +456,8 @@ export const experience: Experience[] = [
 		description: () =>
 			"I worked with multiple clients to bring their vision to life. I built multiple Windows Device Management servers, a car dash camera manager application in Electron and worked on a modern web interface for managing a telephony system.",
 		highlights: [
-			"Built several Windows device management servers and an Electron app for managing dashcams.",
+			"Built several Windows device management (MDM) servers and an Electron app for managing dashcams.",
+			"Worked on Windows MDM microservices that integrate with existing Apple device management solutions.",
 			"Worked on a web interface for managing a telephony system.",
 		],
 		resumeTech: [
