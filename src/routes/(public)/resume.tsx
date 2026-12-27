@@ -15,9 +15,9 @@ import {
 
 // Written out in full rather than linked, so nothing is lost on paper.
 const contacts = [
-	{ label: profile.email, icon: IconHeroiconsEnvelope },
-	{ label: profile.phone, icon: IconHeroiconsPhone },
-	{ label: profile.website, icon: IconHeroiconsGlobeAlt },
+	{ label: profile.email },
+	{ label: profile.phone },
+	{ label: profile.website },
 	{ label: profile.github.label, icon: IconLogosGithubIcon },
 	{ label: profile.linkedin.label, icon: IconLogosLinkedinIcon },
 ];
@@ -58,11 +58,11 @@ export default function Resume() {
 					<p class="mt-0.5 text-base font-medium text-sky-800">
 						{profile.role} · {profile.location}
 					</p>
-					<ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-slate-600 sm:text-xs md:grid md:grid-cols-[repeat(3,auto)] md:justify-start md:gap-x-8 print:grid print:grid-cols-[repeat(3,auto)] print:justify-start print:gap-x-8">
+					<ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-slate-600 sm:text-[0.6875rem] min-[840px]:flex-nowrap min-[840px]:justify-between min-[840px]:gap-x-2 print:flex-nowrap print:justify-between print:gap-x-2">
 						<For each={contacts}>
 							{(contact) => (
-								<li class="inline-flex items-center gap-1.5">
-									{contact.icon({
+								<li class="inline-flex shrink-0 items-center gap-1.5">
+									{contact.icon?.({
 										class: "size-3.5 shrink-0",
 										"aria-hidden": "true",
 									})}
