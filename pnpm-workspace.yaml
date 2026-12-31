@@ -26,6 +26,7 @@ minimumReleaseAgeExclude:
 overrides:
   seroval: ^1.7.6
   seroval-plugins: ^1.7.6
+  ws: ^8.23.4
 
 allowBuilds:
   core-js: true
